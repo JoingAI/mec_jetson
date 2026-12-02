@@ -10,9 +10,9 @@
 |---|---|
 | [docs/manual.md](docs/manual.md) | 用户手册母版（Markdown，可直接在 GitHub 阅读） |
 | [docs/manual.en.md](docs/manual.en.md) | User manual (English, Markdown) |
-| [docs/Y309_manual_V1.0.0_2026-12.pdf](docs/Y309_manual_V1.0.0_2026-12.pdf) | 用户手册 PDF（V1.0.0 · 2026-12） |
-| [docs/Y309_manual_EN_V1.0.0_2026-12.pdf](docs/Y309_manual_EN_V1.0.0_2026-12.pdf) | User manual PDF, English (V1.0.0) |
-| [docs/Y309_datasheet_V1.0.0_2026-12.pdf](docs/Y309_datasheet_V1.0.0_2026-12.pdf) | 规格一页纸 PDF（V1.0.0 · 2026-12） |
+| [Y309_manual_V1.0.0_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y309-v1.0.0/Y309_manual_V1.0.0_2026-12.pdf) | 用户手册 PDF（V1.0.0，Release 附件） |
+| [Y309_manual_EN_V1.0.0_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y309-v1.0.0/Y309_manual_EN_V1.0.0_2026-12.pdf) | User manual PDF, English |
+| [Y309_datasheet_V1.0.0_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y309-v1.0.0/Y309_datasheet_V1.0.0_2026-12.pdf) | 规格一页纸 PDF |
 
 > 适配固件：y309_onxa_jp7.2.1_335Lg_RGB
 
@@ -25,8 +25,8 @@
 | 固件文件 | 大小 | 更新 | 下载 |
 |---|---|---|---|
 | `y309-mixed-2.0.0.tar.gz` | 1.8 MB | 2026-11-16 | [下载](./y309_onxa_jp7.2.1_335Lg_RGB/y309-mixed-2.0.0.tar.gz) |
-| `Y309_Aprom_V3.2_20261106_1036.hex` | 31 KB | 2026-11-06 | [下载](./y309_onxa_jp7.2.1_8xyuv/mcu_y309/Y309_Aprom_V3.2_20261106_1036.hex) |
-| `Y309_Bootloader_V1_20261102_1125.hex` | 7 KB | 2026-11-06 | [下载](./y309_onxa_jp7.2.1_8xyuv/mcu_y309/Y309_Bootloader_V1_20261102_1125.hex) |
+| `Y309_Aprom_V3.2_20261106_1036.hex` | 31 KB | 2026-12-02 | [下载](./y309_onxa_jp7.2.1_8xyuv/mcu_y309/Y309_Aprom_V3.2_20261106_1036.hex) |
+| `Y309_Bootloader_V1_20261102_1125.hex` | 7 KB | 2026-12-02 | [下载](./y309_onxa_jp7.2.1_8xyuv/mcu_y309/Y309_Bootloader_V1_20261102_1125.hex) |
 | `y309_realsense_upgrade_r39.2.1_v1.tar.gz` | 828 KB | 2026-11-21 | [下载](./Y309_RealSense/JetPack_7.2.1_R39.2.1/y309_realsense_upgrade_r39.2.1_v1.tar.gz) |
 
 > 固件校验值以发布包内 `MANIFEST.md5` / `MANIFEST.sha256` 为准；升级前先读对应发布包的 README。
