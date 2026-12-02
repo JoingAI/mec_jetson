@@ -1,0 +1,24 @@
+{
+  "doc_id": "JAI-UM-Y306",
+  "product": "Y306",
+  "version": "1.5.0",
+  "date": "2026-12",
+  "generator": "jai-product-manual",
+  "generated_at": "2026-12-02T10:44:15.576Z",
+  "readme_sha256": "4f12a36ca245c5e2",
+  "files": [
+    "docs/Y306_manual_V1.5.0_2026-12.pdf",
+    "docs/Y306_datasheet_V1.5.0_2026-12.pdf",
+    "docs/Y306_manual_EN_V1.5.0_2026-12.pdf"
+  ],
+  "images": [
+    "arch-y306.svg",
+    "cam-check-y306.svg",
+    "cam-y306.jpg",
+    "device-y306.jpg",
+    "dim-y306.png",
+    "io-wiring-y306.svg",
+    "io-y306.jpg",
+    "net-topology-y306.svg"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "doc_id": "JAI-UM-Y309",
+  "product": "Y309",
+  "version": "1.0.0",
+  "date": "2026-12",
+  "generator": "jai-product-manual",
+  "generated_at": "2026-12-02T10:44:15.738Z",
+  "readme_sha256": "a86c88bc0dfbb18f",
+  "files": [
+    "docs/Y309_manual_V1.0.0_2026-12.pdf",
+    "docs/Y309_datasheet_V1.0.0_2026-12.pdf",
+    "docs/Y309_manual_EN_V1.0.0_2026-12.pdf"
+  ],
+  "images": [
+    "arch-y309.svg",
+    "device-y309.jpg",
+    "io-y309.jpg"
+  ]
+}

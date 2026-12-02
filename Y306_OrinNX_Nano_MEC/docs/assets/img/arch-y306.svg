@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0 0 L7 3.2 L0 6.4 z" fill="#0E9384"/>
+    </marker>
+    <marker id="b" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0 0 L7 3.2 L0 6.4 z" fill="#7E919A"/>
+    </marker>
+    <style>
+      .box { fill:#F1F5F4; stroke:#D2DDD8; stroke-width:1.2 }
+      .core { fill:#E3F4F1; stroke:#0E9384; stroke-width:1.4 }
+      .t { font-size:12px; fill:#0C1B24; text-anchor:middle }
+      .ts { font-size:9.5px; fill:#43575F; text-anchor:middle }
+      .l { stroke:#0E9384; stroke-width:1.3; fill:none; marker-end:url(#a) }
+      .lm { stroke:#7E919A; stroke-width:1.1; fill:none; marker-end:url(#b); stroke-dasharray:4 3 }
+    </style>
+  </defs>
+
+  <!-- 相机 -->
+  <rect class="box" x="6" y="66" width="96" height="46" rx="6"/>
+  <text class="t" x="54" y="86">GMSL2 相机</text>
+  <text class="ts" x="54" y="101">6 × FAKRA</text>
+
+  <!-- 解串 -->
+  <rect class="box" x="128" y="66" width="104" height="46" rx="6"/>
+  <text class="t" x="180" y="84">GMSL 解串</text>
+  <text class="ts" x="180" y="99">MAX96724×4 + MAX9296×2</text>
+
+  <!-- 核心 -->
+  <rect class="core" x="258" y="52" width="132" height="132" rx="8"/>
+  <text class="t" x="324" y="76">Orin NX / Nano</text>
+  <text class="ts" x="324" y="94">6 核 / 8 核 A78AE</text>
+  <text class="ts" x="324" y="110">157 / 67 TOPS</text>
+  <text class="ts" x="324" y="126">16 / 8 GB LPDDR5 ECC</text>
+  <text class="ts" x="324" y="142">Ubuntu + JetPack</text>
+  <text class="ts" x="324" y="164">NVMe · WiFi · 4G/5G</text>
+
+  <!-- 网络 -->
+  <rect class="box" x="416" y="30" width="112" height="46" rx="6"/>
+  <text class="t" x="472" y="49">千兆网口 ×2</text>
+  <text class="ts" x="472" y="64">I210 支持 PTP</text>
+
+  <!-- 显示与 USB -->
+  <rect class="box" x="416" y="94" width="112" height="40" rx="6"/>
+  <text class="t" x="472" y="112">HDMI 2.0 · USB</text>
+  <text class="ts" x="472" y="126">2×A + 2×Type-C</text>
+
+  <!-- 隔离 IO -->
+  <rect class="box" x="416" y="152" width="112" height="52" rx="6"/>
+  <text class="t" x="472" y="170">隔离扩展</text>
+  <text class="ts" x="472" y="185">RS485 · CAN×2 · DI/DO</text>
+  <text class="ts" x="472" y="198">20Pin 凤凰端子</text>
+
+  <!-- MCU -->
+  <rect class="box" x="128" y="196" width="262" height="52" rx="6"/>
+  <text class="t" x="259" y="215">STM32F103 电源与同步管理</text>
+  <text class="ts" x="259" y="232">PWM 触发 · SYNC-IN 捕获 · ACC 开关机 · PPS 分频</text>
+
+  <!-- 连线 -->
+  <path class="l" d="M102 89 L128 89"/>
+  <path class="l" d="M232 89 L258 89"/>
+  <path class="l" d="M390 62 L416 53"/>
+  <path class="l" d="M390 108 L416 114"/>
+  <path class="l" d="M390 150 L416 172"/>
+  <path class="l" d="M324 184 L324 196"/>
+  <path class="lm" d="M416 44 C400 44 400 206 390 206"/>
+  <text class="ts" x="404" y="16" style="text-anchor:middle">1PPS</text>
+  <path class="lm" d="M128 222 C60 222 60 112 102 95"/>
+  <text class="ts" x="70" y="248" style="text-anchor:middle">SYNC 触发</text>
+</svg>
