@@ -1,8 +1,8 @@
 892853cdfcd5ea2c137ab2bceea0feb2  ./acceptance-opt.sh
 fbcfd3aee7878929b30993cd11b19d77  ./acceptance.sh
 f692261610367734fa71c30a4b224dfd  ./boot/tegra234-p3767-0000-y309-board.dtbo
-eabfd41b0c00061cc33fefcf48f57d17  ./boot/tegra234-p3767-camera-p3768-y309-8xRGB.dtbo
-ba1401e65e7183145399c9f0879f3957  ./boot/tegra234-p3767-camera-p3768-y309-mixed.dtbo
+59effe55f1ab42ceab98e3fc3fb04d30  ./boot/tegra234-p3767-camera-p3768-y309-8xRGB.dtbo
+9cf096f33b6c7cd70ae419a30659050a  ./boot/tegra234-p3767-camera-p3768-y309-mixed.dtbo
 b8b2fb062877ab08095977b1ba80b36e  ./config/modules-load.d/mcp251xfd.conf
 76d57b228a5be7ce5dfce2a5762fa0f1  ./config/modules-load.d/y309-5g.conf
 4e63a1285d49ae44071f18cc71d03ccd  ./etc/fzcam_cfg.ini
