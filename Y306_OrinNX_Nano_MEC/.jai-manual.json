@@ -1,11 +1,11 @@
 {
   "doc_id": "JAI-UM-Y306",
   "product": "Y306",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "date": "2026-12",
   "generator": "jai-product-manual",
-  "generated_at": "2026-12-04T04:07:07.024Z",
-  "readme_sha256": "b32aea8a86870998",
+  "generated_at": "2026-12-04T11:50:38.288Z",
+  "readme_sha256": "da44727a2bdf0610",
   "files": [],
   "images": [
     "arch-y306.svg",

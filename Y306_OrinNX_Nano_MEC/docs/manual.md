@@ -705,3 +705,4 @@ Linux_for_Tegra/bootloader/generic/BCT/tegra234-mb2-bct-misc-p3767-0000.dts
 | 1.5.1 | 2026-12 | 一页纸展示图换为整机 3/4 视角 |
 | 1.6.0 | 2026-12 | 应用场景拆为「行业 + 终端形态」；核心模组由 2 种扩为 4 种 |
 | 1.6.1 | 2026-12 | 更正 PCIe 代际表述：Orin NX 为 Gen4 16 GT/s、Orin Nano 为 Gen3 8 GT/s（依据 Jetson 模组规格书） |
+| 1.6.2 | 2026-12 | 内容同 1.6.1；因 GitHub Release 重建顺延版本号 |
