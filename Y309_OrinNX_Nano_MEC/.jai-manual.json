@@ -1,19 +1,18 @@
 {
   "doc_id": "JAI-UM-Y309",
   "product": "Y309",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "date": "2026-12",
   "generator": "jai-product-manual",
-  "generated_at": "2026-12-02T10:44:15.738Z",
-  "readme_sha256": "a86c88bc0dfbb18f",
-  "files": [
-    "docs/Y309_manual_V1.0.0_2026-12.pdf",
-    "docs/Y309_datasheet_V1.0.0_2026-12.pdf",
-    "docs/Y309_manual_EN_V1.0.0_2026-12.pdf"
-  ],
+  "generated_at": "2026-12-04T04:07:07.140Z",
+  "readme_sha256": "c68e12b76ff61113",
+  "files": [],
   "images": [
     "arch-y309.svg",
+    "cam-check-y309.svg",
+    "cam-y309.jpg",
     "device-y309.jpg",
+    "io-wiring-y309.svg",
     "io-y309.jpg"
   ]
 }

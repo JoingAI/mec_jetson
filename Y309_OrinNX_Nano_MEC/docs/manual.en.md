@@ -106,6 +106,10 @@ Figure 3-2 maps the front and side interface numbers, which correspond one-to-on
 
 ![Figure 3-2 Unit interface number reference](assets/img/io-y309.jpg)
 
+The side panel carries the double-row Phoenix terminal and the mounting brackets. Figure 3-3 is a close-up of the camera face and the terminal: the upper row is silkscreened `COM`, `DI1` ~ `DI4`, `24V+`, `DO1` ~ `DO4`, `24V-`; the lower row is CAN (`1H`/`1L`, `2H`/`2L`), RS485 (`1A`/`1B`, `2A`/`2B`) and `IGND`.
+
+![Figure 3-3 Camera face and Phoenix terminal close-up](assets/img/cam-y309.jpg)
+
 ### 3.2 Interface overview
 
 Table 3-1 External interfaces
@@ -124,6 +128,9 @@ Table 3-1 External interfaces
 | 10 | Phoenix terminal | 12-pin, 3.5 mm | Isolated IO | RS485 ×2, CAN ×2, DI ×4, DO ×4 |
 | 11 | `SMA` ×4 | SMA, outer thread inner bore | Antennas | Shared by 4G / 5G / WiFi |
 | 12 | `RST` / `REC` | Buttons | Reset / recovery | Inside enclosure openings, requires a pin tool |
+
+> [!NOTE]
+> Note: the SMA antenna sockets (No. 11) sit on the right side of the enclosure, outside the view of Figure 3-2; locate them from Table 3-1.
 
 ### 3.3 Power input
 
@@ -177,18 +184,17 @@ Table 3-5 FAKRA connector pin definition
 
 ### 3.6 Phoenix terminal (RS485 / CAN / DI / DO)
 
-The 12-pin Phoenix terminal (KF2EDGR-3.5-12P) provides isolated RS485 ×2, isolated CAN ×2, isolated DI ×4 and isolated DO ×4. The CAN transceiver is a CA-IS3050G, the RS485 transceiver is an ISO3088, and the isolated supply is a B0505S. Pin numbering follows the product silkscreen.
+The double-row Phoenix terminal (3.5 mm pitch) provides isolated RS485 ×2, isolated CAN ×2, isolated DI ×4 and isolated DO ×4. The CAN transceiver is a CA-IS3050G, the RS485 transceiver is an ISO3088, and the isolated supply is a B0505S. Terminal model and pin numbering follow the product silkscreen.
 
 Table 3-6 Phoenix terminal signal groups
 
-| Signal group | Signals | Note |
+| Signal group | Silkscreen | Note |
 |---|---|---|
-| CAN ×2 | CAN0_H / CAN0_L, CAN1_H / CAN1_L | Isolated CAN bus |
-| RS485 ×2 | RS485_1A / RS485_1B, RS485_2A / RS485_2B | Isolated RS485 |
-| Digital input | DI1 ~ DI4 | Isolated input, common anode |
-| Digital output | DO1 ~ DO4 + COM | Isolated output, external supply required |
-| Isolated supply | VCC_5V_ISO / VCC_3V3 | Supply for external devices |
-| Isolated ground | GND_ISO | Reference ground on the isolated side |
+| Digital input | `COM`, `DI1` ~ `DI4` | Dry-contact or level input; `COM` is the common terminal |
+| Digital output | `24V+`, `DO1` ~ `DO4`, `24V-` | Open-drain output; `24V+` / `24V-` supply and return for the output side |
+| CAN ×2 | `1H` / `1L`, `2H` / `2L` | Two independent isolated CAN buses |
+| RS485 ×2 | `1A` / `1B`, `2A` / `2B` | Two isolated RS485 ports |
+| Isolated ground | `IGND` ×2 | Reference ground on the isolated side; never tie to chassis ground |
 
 ### 3.7 M.2 expansion, SIM and antennas
 
@@ -196,7 +202,7 @@ Table 3-7 M.2 / SIM / antennas
 
 | Interface | Specification | Purpose | Note |
 |---|---|---|---|
-| M.2 Key M | PCIe x4 NVMe | Solid-state drive | 2230 / 2242 supported |
+| M.2 Key M | PCIe x4 NVMe (NX Gen4 / Nano Gen3) | Solid-state drive | 2230 / 2242 supported |
 | M.2 Key E | PCIe + USB | WiFi 5/6/7 | Optional |
 | M.2 Key B | USB3.0 | 4G / 5G module | Optional |
 | Nano SIM | Push-pull slot | Cellular uplink | Hot swap not supported |
@@ -212,8 +218,8 @@ Table 3-8 Indicators and buttons
 | Label | Type | State | Meaning |
 |---|---|---|---|
 | `PWR` | Green LED | Solid | Input power normal |
-| `WAN` | Yellow LED | Solid | System booted |
-| `WAN` | Yellow LED | Blinking | 4G/5G dialing or data traffic |
+| `WAN` | Orange LED | Solid | System booted |
+| `WAN` | Orange LED | Blinking | 4G/5G dialing or data traffic |
 | `RST` | Button | Press | Hardware reset, unit reboots |
 | `REC` | Button | Hold while powering on | Enter Recovery mode |
 
@@ -267,7 +273,8 @@ Table 4-1 Packing list
 | 2 | Power terminal | 1 | Pre-installed |
 | 3 | Mounting bracket and M4 screws | 1 set | 4 screws |
 | 4 | Antennas | Per configuration | 4G/5G/WiFi |
-| 5 | Certificate of conformity | 1 | Serial number and build date |
+| 5 | Quick start card | 1 | Default account and first-login steps |
+| 6 | Certificate of conformity | 1 | Serial number and build date |
 
 ### 4.2 Installation and wiring
 
@@ -296,6 +303,15 @@ sudo screen /dev/ttyUSB0 115200
 cat /etc/nv_tegra_release
 ```
 
+Shutdown and reboot:
+
+```bash
+sudo poweroff    # shut down; cut mains only after PWR goes off
+sudo reboot      # reboot
+```
+
+Cutting mains directly is a hard power loss. For long-term deployments always prefer `poweroff`; repeated hard power cuts can corrupt the filesystem.
+
 ### 4.4 Power-on self-test
 
 Table 4-2 Self-test items
@@ -308,6 +324,32 @@ Table 4-2 Self-test items
 | Ethernet | `ethtool eth0` | Link up at 1000 Mb/s |
 | Storage | `df -h` | More than 20 % free on the root partition |
 | Fan | Observe the speed | Varies with temperature, never stops |
+
+### 4.5 Camera channel-by-channel verification
+
+The most common failure in a multi-camera system is one channel out of eight that never locked, showing a black image while the others are fine. Connect and verify one channel at a time, and go live only after all channels pass.
+
+1. Power off and connect `CAM1` only.
+2. Power up; once `WAN` is solid, run `v4l2-ctl --list-devices` and note the new node.
+3. Run `v4l2-ctl -d /dev/video0 --list-formats-ext` and confirm resolution and frame rate against the camera datasheet.
+4. Run `v4l2-ctl -d /dev/video0 --stream-mmap --stream-count=10` to capture ten consecutive frames.
+5. Power off, connect the next channel and repeat steps 1 ~ 4 until `CAM8`.
+6. After all channels are in place, configure trigger and synchronization as described in 5.3.
+
+Figure 4-1 shows the per-channel flow; every channel goes through it.
+
+![Figure 4-1 Camera channel-by-channel verification flow](assets/img/cam-check-y309.svg)
+
+Table 4-3 Camera verification criteria
+
+| Item | Method | Pass criteria |
+|---|---|---|
+| Link lock | Watch the image and `dmesg` | Stable picture, no intermittent black frames |
+| Device node | `v4l2-ctl --list-devices` | One node per channel, matching Table 3-4 |
+| Format support | `--list-formats-ext` | Lists the target resolution and frame rate |
+| Consecutive frames | `--stream-count=10` | All ten frames returned, no timeout |
+| POC supply | Measure the FAKRA centre conductor | Within the camera's rated range |
+| Temperature | 30 min of continuous capture | Enclosure below 70 °C |
 
 ## 5 Configuration and Use
 
@@ -374,7 +416,7 @@ The WiFi module is connected through M.2 Key E; select the hotspot in the deskto
 
 ### 5.5 Isolated IO
 
-RS485, CAN and DI/DO are all isolated. The isolated-side ground is `GND_ISO`; do not short it to the chassis ground.
+RS485, CAN and DI/DO are all isolated. The isolated-side ground is `IGND`; do not short it to the chassis ground.
 
 ```bash
 # RS485: configure the baud rate and send/receive
@@ -396,15 +438,26 @@ echo 1 > /sys/class/gpio/gpio100/value
 
 The actual GPIO numbers depend on the device tree and on what the system exports; do not copy the numbers used in the examples.
 
-### 5.6 Fan, RTC and audio
+### 5.6 Fan and thermal control
 
-The fan is a 4-pin PWM type powered at 5 V by default, with speed regulated automatically by temperature; switch to 12 V supply when higher airflow is required. The RTC uses a 2303 coin cell fitted in the reversed orientation and keeps system time across power loss.
+The fan is a 4-pin PWM type powered at 5 V by default, with speed regulated automatically by temperature; switch to 12 V supply when higher airflow is required. The temperature-to-duty table is fixed in firmware; in the field, judge by the `thermal_zone` reading and the measured enclosure temperature.
+
+```bash
+cat /sys/class/thermal/thermal_zone*/temp   # unit 0.001 °C
+sudo jetson_clocks --show                   # current clocks
+```
+
+The SoM throttles itself above 96 °C. Check the airflow path and the intake first instead of raising fan speed: with a blocked intake, higher speed only recirculates hot air inside the enclosure.
+
+### 5.7 RTC battery and audio
+
+The RTC uses a 2303 coin cell fitted in the reversed orientation and keeps system time across power loss. After a long power-off the cell may be exhausted and the time must be re-synchronized.
 
 Audio is a 3.5 mm combo jack supporting headphone output and MIC input; after plugging in, select the corresponding device in the system sound settings.
 
-### 5.7 M.2 SSD and root filesystem migration
+### 5.8 M.2 SSD and root filesystem migration
 
-M.2 Key M supports PCIe x4 NVMe in 2230 / 2242 form factors, and can serve as a data disk or be migrated to hold the root filesystem. After migration the kernel and DTB still boot from eMMC while the root filesystem resides on the SSD.
+M.2 Key M supports PCIe x4 NVMe (generation follows the module: Orin NX Gen4 16 GT/s, Orin Nano Gen3 8 GT/s) in 2230 / 2242 form factors, and can serve as a data disk or be migrated to hold the root filesystem. After migration the kernel and DTB still boot from eMMC while the root filesystem resides on the SSD.
 
 ```bash
 # 1. Confirm the SSD is detected
@@ -457,7 +510,20 @@ Table 6-3 Isolated IO electrical parameters
 | DI input level | High 5 V ~ 24 V | Common anode |
 | DO output | Open drain, external supply required | Add an external flyback diode |
 | Isolation withstand voltage | Per device specification | Refer to the B0505S and transceiver datasheets |
-| Isolated-side ground | `GND_ISO` | Must not be shorted to chassis ground |
+| Isolated-side ground | `IGND` | Must not be shorted to chassis ground |
+
+> [!WARNING]
+> Caution: DI/DO, CAN and RS485 do not share ground with the main supply. Shorting `IGND` to the chassis ground defeats the isolation and may damage the interface drivers.
+
+Figure 6-1 shows three typical wirings: a dry-contact input, a relay driven by a DO, and termination for CAN and RS485.
+
+![Figure 6-1 Typical wiring for DI / DO / CAN / RS485](assets/img/io-wiring-y309.svg)
+
+Three hard rules:
+
+1. DO is an open-drain output. Driving a relay or an indicator lamp requires an external pull-up and a flyback diode; otherwise the reverse EMF at turn-off will punch through the output transistor.
+2. CAN and RS485 are differential buses: fit a 120 Ω terminator at each end and keep stubs below 0.3 m.
+3. Ground the shield of shielded cable at the host end only. Grounding both ends creates a ground loop.
 
 ### 6.4 Development environment
 
@@ -504,9 +570,9 @@ dmesg | grep -iE "gmsl|i2c|csi"
 journalctl -u nvargus-daemon -n 100
 ```
 
-### 8.3 Warranty and RMA
+### 8.3 RMA
 
-The unit carries a one-year warranty from the date of manufacture. Export the logs and record the serial number before returning a unit; there are no user-serviceable parts inside, and opening the enclosure voids the warranty. See Appendix C for the full terms.
+Export the diagnostic logs and record the serial number before returning a unit, and ship them with the device. There are no user-serviceable parts inside; opening the enclosure voids the warranty. Warranty coverage and exclusions are in Appendix C.
 
 ## 9 Troubleshooting
 
@@ -535,7 +601,7 @@ Table 10-1 Main specifications
 | SoM | Jetson Orin NX / Orin Nano |
 | AI performance | 157 / 117 / 67 / 34 TOPS (module dependent) |
 | Memory | 4 GB / 8 GB / 16 GB LPDDR5 (module dependent) |
-| Storage | M.2 Key M 2230 / 2242, PCIe x4 NVMe |
+| Storage | M.2 Key M 2230 / 2242, PCIe x4 NVMe (NX Gen4 / Nano Gen3) |
 | Camera | 8 × GMSL FAKRA, POC 800 mA, trigger supported |
 | Network | 4 × RJ45 GbE, Intel I210, PTP supported |
 | Wireless | M.2 Key E (WiFi 5/6/7), M.2 Key B (4G/5G) |
@@ -569,6 +635,10 @@ Table 10-3 Mechanical and environmental
 | Cooling | 4-pin PWM fan, 5 V default |
 | Mounting | Bottom bracket, M4 screws |
 
+> [!NOTE]
+> Note: both Jetson Orin NX and Orin Nano expose four PCIe controllers and seven lanes. Orin NX is Gen4 (16 GT/s) and Orin Nano is Gen3 (8 GT/s); the generation of the on-board x4 link follows the installed module.
+> Source: Jetson Orin NX DS-10712-001 v0.5 §1.11.2; Jetson Orin Nano DS-11105-001 v0.1 §1.10.2.
+
 ## Appendix A Glossary
 
 Table A-1 Glossary
@@ -580,6 +650,11 @@ Table A-1 Glossary
 | PTP | Precision Time Protocol | IEEE 1588 precise time protocol |
 | FAKRA | Fachkreis Automobil | Automotive coaxial connector standard |
 | DI / DO | Digital Input / Output | Digital input / output |
+| PPS | Pulse Per Second | One-pulse-per-second time reference |
+| PHC | PTP Hardware Clock | Hardware clock inside the NIC |
+| WoL | Wake on LAN | Wake the host over the network |
+| CAN FD | CAN with Flexible Data-rate | CAN with a variable data rate |
+| IGND | Isolated Ground | Reference ground on the isolated side; never tied to chassis ground |
 
 ## Appendix B Ordering Information
 
@@ -613,6 +688,8 @@ Warranty terms:
 - Paid repair service is available after the warranty expires.
 - Not covered by the warranty: improper installation or use, operation beyond rated load, unauthorised modification of circuits or software, overvoltage or undervoltage, reversed polarity, ESD damage, mechanical crushing or dropping, and natural disasters.
 
+Disposal: the unit contains a lithium cell and electronic components. At end of life, hand it to a licensed e-waste recycler in accordance with local regulations; do not dispose of it with household waste. Disconnect power and remove the RTC cell before dismantling.
+
 ## Appendix D Revision History
 
 Table D-1 Revision history
@@ -620,3 +697,4 @@ Table D-1 Revision history
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-12 | First release, restructured from application note V1.0 and datasheet V1.1 |
+| 1.1.0 | 2026-12 | Aligned with the Y306 baseline: added per-channel camera verification, wiring diagram and thermal chapter; terminal silkscreen rewritten from the physical unit; POC wording corrected |

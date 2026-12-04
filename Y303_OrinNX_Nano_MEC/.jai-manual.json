@@ -1,0 +1,15 @@
+{
+  "doc_id": "JAI-UM-Y303",
+  "product": "Y303",
+  "version": "1.1.1",
+  "date": "2026-12",
+  "generator": "jai-product-manual",
+  "generated_at": "2026-12-04T04:07:07.285Z",
+  "readme_sha256": "941090061d3e09c6",
+  "files": [],
+  "images": [
+    "device-y303-front.jpg",
+    "device-y303-side.jpg",
+    "device-y303.jpg"
+  ]
+}

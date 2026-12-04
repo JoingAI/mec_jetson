@@ -16,8 +16,10 @@ Table 1-1 Applicable models
 
 | Model | SoM | Memory | AI performance (Super / Standard) | Module power consumption |
 |---|---|---|---|---|
-| Y306-NX | Jetson Orin NX | 16 GB LPDDR5 ECC | 157 / 100 TOPS | 40 W |
-| Y306-Nano | Jetson Orin Nano | 8 GB LPDDR5 ECC | 67 / 40 TOPS | 25 W |
+| Y306-NX16 | Jetson Orin NX 16 GB | 16 GB LPDDR5 ECC | 157 / 100 TOPS | 40 W |
+| Y306-NX8 | Jetson Orin NX 8 GB | 8 GB LPDDR5 ECC | 117 / 70 TOPS | 25 W |
+| Y306-Nano8 | Jetson Orin Nano 8 GB | 8 GB LPDDR5 ECC | 67 / 40 TOPS | 25 W |
+| Y306-Nano4 | Jetson Orin Nano 4 GB | 4 GB LPDDR5 ECC | 34 / 20 TOPS | 25 W |
 
 ### 1.2 Audience
 
@@ -70,10 +72,11 @@ Table 2-1 Selection guidance
 
 | Scenario | Cameras | Recommended model | Rationale |
 |---|---|---|---|
-| Multi-camera robot | 4 ~ 6 | Y306-NX | Multi-stream decoding and fusion need more memory and compute |
-| Data acquisition vehicle | 6 | Y306-NX | Synchronization accuracy and storage bandwidth take priority |
-| Single-position visual inspection | 1 ~ 2 | Y306-Nano | Lower compute demand, better power consumption and cost |
-| Roadside vehicle-road cooperation | 2 ~ 4 | Y306-NX | Requires PTP and switch interconnection |
+| Multi-camera, multi-model | 4 ~ 6 | Y306-NX16 | Highest memory and compute; detection and tracking in parallel |
+| Multi-camera, single model | 4 ~ 6 | Y306-NX8 | Sufficient compute at lower cost |
+| Data acquisition vehicle | 6 | Y306-NX16 | Synchronization accuracy and storage bandwidth take priority |
+| Single-position inspection | 1 ~ 2 | Y306-Nano8 | Lower compute demand, better power consumption and cost |
+| Lightweight inference / gateway | 1 ~ 2 | Y306-Nano4 | Most economical for light models only |
 
 ### 2.4 Typical applications
 
@@ -585,15 +588,16 @@ Table 9-1 Fault reference
 
 Table 10-1 Compute and storage
 
-| Parameter | Y306-NX | Y306-Nano |
+| Parameter | Y306-NX16 | Y306-NX8 | Y306-Nano8 | Y306-Nano4 |
 |---|---|---|
-| SoM | Jetson Orin NX 40 W | Jetson Orin Nano 25 W |
-| CPU | 8-core Arm Cortex-A78AE | 6-core Arm Cortex-A78AE |
-| GPU | 1024 CUDA cores (Ampere) | 1024 CUDA cores (Ampere) |
-| AI performance | 157 / 100 TOPS | 67 / 40 TOPS |
-| Memory | 16 GB LPDDR5, ECC | 8 GB LPDDR5, ECC |
-| Storage | M.2 Key M 2280, PCIe ×4 NVMe | Same as left |
-| Operating system | Ubuntu + JetPack SDK | Same as left |
+| SoM | Orin NX 16 GB | Orin NX 8 GB | Orin Nano 8 GB | Orin Nano 4 GB |
+| CPU | 8-core A78AE | 6-core A78AE | 6-core A78AE | 6-core A78AE |
+| GPU | 1024 CUDA (Ampere) | 1024 CUDA (Ampere) | 1024 CUDA (Ampere) | 512 CUDA (Ampere) |
+| AI performance | 157 / 100 TOPS | 117 / 70 TOPS | 67 / 40 TOPS | 34 / 20 TOPS |
+| Module power | 40 W | 25 W | 25 W | 25 W |
+| Memory | 16 GB LPDDR5 ECC | 8 GB LPDDR5 ECC | 8 GB LPDDR5 ECC | 4 GB LPDDR5 ECC |
+| Storage | M.2 Key M 2280, PCIe x4 NVMe (Orin NX: Gen4 16 GT/s; Orin Nano: Gen3 8 GT/s) | Same | Same | Same |
+| Operating system | Ubuntu + JetPack SDK | Same | Same | Same |
 
 ### 10.2 Interfaces and electrical
 
@@ -633,6 +637,10 @@ Table 10-4 Certification and testing
 | ISO 7637-2 | Internal pre-test | Report TL_7637_20261103_001, for internal reference only, not a compliance statement |
 | RoHS | Submitted for testing | Must not be marked "compliant" before the certificate is issued |
 
+> [!NOTE]
+> Note: both Jetson Orin NX and Orin Nano expose four PCIe controllers and seven lanes. Orin NX is Gen4 (16 GT/s) and Orin Nano is Gen3 (8 GT/s); the generation of the on-board x4 link follows the installed module.
+> Source: Jetson Orin NX DS-10712-001 v0.5 §1.11.2; Jetson Orin Nano DS-11105-001 v0.1 §1.10.2.
+
 ## Appendix A Glossary
 
 Table A-1 Terms
@@ -657,8 +665,10 @@ Table B-1 Ordering information
 
 | Model | Configuration | Service | Standard accessories |
 |---|---|---|---|
-| Y306-NX | Orin NX 16 GB / 40 W | Full professional FAE support | Power terminal, 20-pin terminal, quick start card |
-| Y306-Nano | Orin Nano 8 GB / 25 W | Full professional FAE support | Same as above |
+| Y306-NX16 | Orin NX 16 GB / 40 W | Full professional FAE support | Power terminal, 20-pin terminal, quick start card |
+| Y306-NX8 | Orin NX 8 GB / 25 W | Full professional FAE support | Same as above |
+| Y306-Nano8 | Orin Nano 8 GB / 25 W | Full professional FAE support | Same as above |
+| Y306-Nano4 | Orin Nano 4 GB / 25 W | Full professional FAE support | Same as above |
 | Options | WiFi, 4G/5G, GNSS / RTK, metal enclosure | Configured per order |
 
 ## Appendix C Safety and Compliance

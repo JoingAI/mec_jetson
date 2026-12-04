@@ -10,9 +10,9 @@
 |---|---|
 | [docs/manual.md](docs/manual.md) | 用户手册母版（Markdown，可直接在 GitHub 阅读） |
 | [docs/manual.en.md](docs/manual.en.md) | User manual (English, Markdown) |
-| [Y309_manual_V1.0.0_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y309-v1.0.0/Y309_manual_V1.0.0_2026-12.pdf) | 用户手册 PDF（V1.0.0，Release 附件） |
-| [Y309_manual_EN_V1.0.0_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y309-v1.0.0/Y309_manual_EN_V1.0.0_2026-12.pdf) | User manual PDF, English |
-| [Y309_datasheet_V1.0.0_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y309-v1.0.0/Y309_datasheet_V1.0.0_2026-12.pdf) | 规格一页纸 PDF |
+| [Y309_manual_V1.1.1_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y309-v1.1.1/Y309_manual_V1.1.1_2026-12.pdf) | 用户手册 PDF（V1.1.1，Release 附件） |
+| [Y309_manual_EN_V1.1.1_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y309-v1.1.1/Y309_manual_EN_V1.1.1_2026-12.pdf) | User manual PDF, English |
+| [Y309_datasheet_V1.1.1_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y309-v1.1.1/Y309_datasheet_V1.1.1_2026-12.pdf) | 规格一页纸 PDF |
 
 > 适配固件：y309_onxa_jp7.2.1_335Lg_RGB
 

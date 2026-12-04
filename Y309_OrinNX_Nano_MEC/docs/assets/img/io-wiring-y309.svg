@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 236" width="660" height="236" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif">
+  <defs>
+    <style>
+      .box { fill:#F1F5F4; stroke:#D2DDD8; stroke-width:1.1 }
+      .box2 { fill:#E3F4F1; stroke:#0E9384; stroke-width:1.1 }
+      .ts { font-size:9px; fill:#43575F; text-anchor:middle }
+      .l { stroke:#0C1B24; stroke-width:1.2; fill:none }
+      .dash { stroke:#0E9384; stroke-width:1.1; fill:none; stroke-dasharray:3 2 }
+      .cap { font-size:9.5px; fill:#0B6F64 }
+    </style>
+  </defs>
+
+  <!-- ① DI -->
+  <rect class="box2" x="8" y="18" width="198" height="200" rx="6"/>
+  <text class="cap" x="18" y="36">① DI 干接点输入</text>
+
+  <text class="ts" x="64" y="74">COM</text>
+  <text class="ts" x="64" y="152">DI1</text>
+
+  <path class="l" d="M44 82 h30"/>
+  <path class="l" d="M74 82 l16 -10"/>
+  <circle cx="94" cy="82" r="2.4" fill="#0C1B24"/>
+  <path class="l" d="M94 82 h56 v78 h-106"/>
+  <text class="ts" x="126" y="66">外部干接点</text>
+  <text class="ts" x="107" y="200">COM 为公共端，DI 内部带上拉</text>
+
+  <!-- ② DO -->
+  <rect class="box2" x="220" y="18" width="198" height="200" rx="6"/>
+  <text class="cap" x="230" y="36">② DO 驱动继电器</text>
+
+  <text class="ts" x="246" y="74" style="text-anchor:start">24V+</text>
+  <text class="ts" x="246" y="158" style="text-anchor:start">DO1</text>
+
+  <path class="l" d="M282 70 h14"/>
+  <rect class="box" x="296" y="58" width="48" height="24" rx="2"/>
+  <text class="ts" x="320" y="73" style="font-size:8px">继电器线圈</text>
+  <path class="l" d="M344 70 h26 v82 h-88"/>
+  <path class="l" d="M282 152 h-14"/>
+
+  <path class="dash" d="M296 50 h48"/>
+  <text class="ts" x="372" y="46" style="text-anchor:start;font-size:8px">并续流二极管</text>
+
+  <text class="ts" x="319" y="200">感性负载必须并续流二极管</text>
+
+  <!-- ③ 终端 -->
+  <rect class="box2" x="432" y="18" width="220" height="200" rx="6"/>
+  <text class="cap" x="442" y="36">③ CAN / RS485 终端</text>
+
+  <path class="l" d="M470 92 h140"/>
+  <path class="l" d="M470 144 h140"/>
+  <text class="ts" x="462" y="96" style="text-anchor:end">A</text>
+  <text class="ts" x="462" y="148" style="text-anchor:end">B</text>
+
+  <rect class="box" x="472" y="101" width="14" height="34" rx="2"/>
+  <rect class="box" x="594" y="101" width="14" height="34" rx="2"/>
+  <text class="ts" x="479" y="86">120 Ω</text>
+  <text class="ts" x="601" y="86">120 Ω</text>
+
+  <text class="ts" x="540" y="182">两端各接 120 Ω，支线 ≤ 0.3 m</text>
+  <text class="ts" x="540" y="198">屏蔽层单点接地</text>
+</svg>

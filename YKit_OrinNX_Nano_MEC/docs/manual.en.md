@@ -99,6 +99,11 @@ YKit is a 100 mm × 79 mm Jetson Orin carrier board that turns an Orin Nano / NX
 
 No enclosure is supplied; the OEM decides the thermal solution. A 4-pin PWM fan header with tachometer feedback is provided and can drive a 5 V fan directly.
 
+Two things separate YKit from a generic Jetson carrier board: **power** and **cameras**.
+
+- **Power**: 9 V ~ 24 V DC wide-range input covering both 12 V and 24 V sites, with 25 V over-voltage cutoff and reverse-polarity protection, so the system does not need another DC-DC stage.
+- **Cameras**: two CSI ports routed to 22-pin FPC; with a GMSL capture board the kit takes 4 GMSL cameras, up to 8 MP each, over coaxial cable up to 33 m; POC delivers up to 800 mA ~ 1 A per channel and 3 A per board, enough to drive high-power RGB-D cameras and LiDAR directly.
+
 ### 3.2 YKit GMSL development kit
 
 Combined with a SERDES capture board and GMSL cameras, YKit forms a GMSL development kit that can be verified out of the box. The capture board aggregates multiple GMSL cameras into one MIPI CSI-2 stream and feeds it to the YKit CSI port over an FPC cable; each camera receives both video and power over the coaxial cable, so no separate camera supply is needed. The whole unit has a single DC input.
@@ -118,7 +123,7 @@ Table 3-1 Capture board models and differences
 | FG24-4CH | MAX96724 | 4 | GMSL2 | Supports Tunnel mode, multiplexing several video streams onto one link |
 | FG96-2CH | MAX9296 | 2 | GMSL2 | Can be fitted with MAX96792 to upgrade to GMSL3 |
 
-All three capture boards deliver high PoC current: up to 800 mA ~ 1 A per channel, with a total board PoC limit of 3 A when several channels run fully loaded, enough to drive high-power RGB-D cameras and LiDAR without separate camera wiring. Supported coaxial cable length is 16 m ~ 33 m; the usable length depends on cable gauge, connector loss and link rate, and any deviation must be calculated against the application note of the respective capture board.
+All three capture boards provide the same POC capability: up to 800 mA ~ 1 A per channel (capability limit), with a total board limit of 3 A when several channels run fully loaded, enough to drive high-power RGB-D cameras and LiDAR without separate camera wiring. Supported coaxial cable length is 16 m ~ 33 m; the usable length depends on cable gauge, connector loss and link rate, and any deviation must be calculated against the application note of the respective capture board.
 
 Figure 3-1 shows the typical composition with four cameras: the cameras connect to the capture board over FAKRA coaxial cables, and the capture board feeds CSI-2 to YKit over an FPC cable.
 
@@ -148,6 +153,23 @@ Table 3-2 Selection guidance
 | Vehicle and roadside | YKit-NX8 / NX16 | Requires a 12 V or 24 V supply and a vibration-damped structure |
 | Industrial inspection | YKit-NX16 | Requires external light triggering, with a 40-pin header or GMSL capture board |
 
+### 3.5 Key capabilities and limits
+
+Table 3-3 Key capabilities
+
+| Capability | Specification | What it means for the OEM |
+|---|---|---|
+| Wide-range input | 9 V ~ 24 V DC, 25 V over-voltage cutoff, reverse-polarity protection | Draw power directly from 12 V or 24 V on site, without an extra DC-DC stage |
+| CSI / GMSL expansion | 2 × 22-pin CSI; 4 cameras with a capture board, up to 8 MP each | One unit carries 4 HD cameras, cables up to 33 m |
+| Storage expansion | 2 × M.2 Key M (x4 / x2) + 1 × M.2 Key E | System and data disks separated; WiFi / BT can be added |
+| Expansion headers | 40-pin + 12-pin | Direct connection to HATs, sensors and system control signals |
+
+Limits are stated up front to keep acceptance discussions short:
+
+1. 8 MP is a **resolution ceiling**, not "8 MP at full frame rate". The real limit is set by the link rate (GMSL2 3 Gbps / 6 Gbps) and the channel count of the capture board; size bandwidth as resolution × frame rate × bit depth.
+2. 33 m is a **cable-length ceiling**. Thinner cable and higher link rates reduce it; above 20 m, verify the link with an eye diagram.
+3. 3 A is the **total board POC budget**, not per channel. Budget total power and thermal when several high-power cameras start together.
+
 ## 4 Specifications
 
 ### 4.1 Main specifications
@@ -158,7 +180,7 @@ Table 4-1 Main specifications
 |---|---|
 | Processor module | Compatible with Jetson Orin Nano (up to 67 TOPS) and Orin NX (up to 157 TOPS) |
 | Memory | Supplied by the module: Orin Nano 4 GB / 8 GB, Orin NX 8 GB / 16 GB LPDDR5 |
-| Storage | 2 × M.2 Key M (one PCIe Gen3 x4, one x2); 1 × M.2 Key E |
+| Storage | 2 × M.2 Key M (x4 + x2; generation follows the module: Orin NX Gen4 16 GT/s / Orin Nano Gen3 8 GT/s); 1 × M.2 Key E |
 | Display | 1 × HDMI 2.0, up to 4K 60 fps |
 | USB | 1 × USB 3.2 Type-C (supports recovery mode); 4 × USB 3.2 Type-A |
 | Ethernet | 1 × RJ45 Gigabit (10/100/1000 Mbps) |
@@ -182,6 +204,8 @@ Table 4-2 Power and protection
 | Overvoltage protection | Cut-off at 25 V | Recovery requires disconnecting and re-applying power |
 | Reverse polarity | Supported | Reverse connection does not power up and does not damage the board |
 | DC jack | 5.5 mm outer diameter / 2.5 mm centre pin | Centre positive |
+
+The wide-range input lets the system draw power directly from 12 V or 24 V on site without an extra DC-DC stage; the adapter is for bench and debug use only.
 
 ### 4.3 Mechanical and environmental
 
@@ -428,7 +452,7 @@ Table 6-9 Standard connector summary
 | J501 USB Type-C | USB 3.2 Gen1 | Supports host, device and recovery mode |
 | CON500 / CON501 | USB 3.2 Gen1 | 4 × Type-A, expanded through an on-board hub |
 | CON600 RJ45 | 1000BASE-T | With link and activity indicators |
-| J702 / J703 | PCIe Gen3 | M.2 Key M 2280, NVMe protocol only |
+| J702 / J703 | PCIe x2 / x4 (NX Gen4 / Nano Gen3) | M.2 Key M 2280, NVMe protocol only |
 | J711 | PCIe / USB | M.2 Key E 2230, WiFi/BT or Key.E SSD |
 
 The pins of standard connectors follow their respective specifications (HDMI 2.0, USB 3.2, IEEE 802.3ab, PCIe) and are not listed pin by pin in this manual; when building a harness or adapter board, use the specification text as the reference.
@@ -619,6 +643,10 @@ Table 11-1 Common commands
 | List cameras | `v4l2-ctl --list-devices` |
 | Reboot | `sudo reboot` |
 | Shut down | `sudo shutdown -h now` |
+
+> [!NOTE]
+> Note: both Jetson Orin NX and Orin Nano expose four PCIe controllers and seven lanes. Orin NX is Gen4 (16 GT/s) and Orin Nano is Gen3 (8 GT/s); the generation of the on-board x4 link follows the installed module.
+> Source: Jetson Orin NX DS-10712-001 v0.5 §1.11.2; Jetson Orin Nano DS-11105-001 v0.1 §1.10.2.
 
 ## Appendix A Warranty and Support
 

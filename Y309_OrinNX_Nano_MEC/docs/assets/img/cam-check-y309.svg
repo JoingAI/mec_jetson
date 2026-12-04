@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 190" width="660" height="190" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto">
+      <path d="M0 0 L6.5 3 L0 6 z" fill="#0E9384"/>
+    </marker>
+    <style>
+      .cam { fill:#E3F4F1; stroke:#0E9384; stroke-width:1.1 }
+      .st  { fill:#F1F5F4; stroke:#D2DDD8; stroke-width:1 }
+      .t   { font-size:11px; fill:#0C1B24; text-anchor:middle }
+      .ts  { font-size:9px; fill:#43575F; text-anchor:middle }
+      .l   { stroke:#0E9384; stroke-width:1.2; fill:none; marker-end:url(#a) }
+      .lb  { stroke:#7E919A; stroke-width:1; fill:none; stroke-dasharray:3 3; marker-end:url(#a) }
+    </style>
+  </defs>
+
+  <text class="ts" x="330" y="14" style="font-size:10px;fill:#0B6F64;letter-spacing:1px">每路重复：断电 → 接线 → 上电 → 验证 → 断电</text>
+
+  <g>
+    <rect class="cam" x="10"  y="34" width="56" height="34" rx="5"/><text class="t" x="38"  y="55">CAM1</text>
+    <rect class="cam" x="92"  y="34" width="56" height="34" rx="5"/><text class="t" x="120" y="55">CAM2</text>
+    <rect class="cam" x="174" y="34" width="56" height="34" rx="5"/><text class="t" x="202" y="55">CAM3</text>
+    <rect class="cam" x="256" y="34" width="56" height="34" rx="5"/><text class="t" x="284" y="55">CAM4</text>
+    <rect class="cam" x="338" y="34" width="56" height="34" rx="5"/><text class="t" x="366" y="55">CAM5</text>
+    <rect class="cam" x="420" y="34" width="56" height="34" rx="5"/><text class="t" x="448" y="55">CAM6</text>
+    <rect class="cam" x="502" y="34" width="56" height="34" rx="5"/><text class="t" x="530" y="55">CAM7</text>
+    <rect class="cam" x="584" y="34" width="56" height="34" rx="5"/><text class="t" x="612" y="55">CAM8</text>
+  </g>
+
+  <path class="l" d="M66 51 L92 51"/>
+  <path class="l" d="M148 51 L174 51"/>
+  <path class="l" d="M230 51 L256 51"/>
+  <path class="l" d="M312 51 L338 51"/>
+  <path class="l" d="M394 51 L420 51"/>
+  <path class="l" d="M476 51 L502 51"/>
+  <path class="l" d="M558 51 L584 51"/>
+
+  <rect class="st" x="10" y="98" width="160" height="30" rx="5"/>
+  <text class="ts" x="90" y="117">v4l2-ctl --list-devices</text>
+
+  <rect class="st" x="190" y="98" width="150" height="30" rx="5"/>
+  <text class="ts" x="265" y="117">--list-formats-ext</text>
+
+  <rect class="st" x="360" y="98" width="160" height="30" rx="5"/>
+  <text class="ts" x="440" y="117">--stream-count=10</text>
+
+  <rect class="st" x="540" y="98" width="110" height="30" rx="5"/>
+  <text class="ts" x="595" y="117">记录设备节点</text>
+
+  <path class="l" d="M170 113 L190 113"/>
+  <path class="l" d="M340 113 L360 113"/>
+  <path class="l" d="M520 113 L540 113"/>
+
+  <path class="lb" d="M612 68 C640 90 640 130 600 148 L90 148 C30 148 30 100 38 70"/>
+  <text class="ts" x="330" y="166">全部通过后，再按 5.3 节配置触发与同步</text>
+</svg>

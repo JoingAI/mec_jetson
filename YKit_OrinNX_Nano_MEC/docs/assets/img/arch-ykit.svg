@@ -30,7 +30,7 @@
   <!-- 模组 -->
   <rect class="bx" x="196" y="206" width="134" height="36" rx="5"/>
   <text class="t" x="263" y="222">Jetson Orin 模组</text>
-  <text class="ts" x="263" y="236">Nano 67 / NX 157 TOPS</text>
+  <text class="ts" x="263" y="236">34 ~ 157 TOPS</text>
   <path class="ln" d="M263 206 L263 232" style="marker-end:none;stroke-dasharray:3 3"/>
 
   <!-- 存储 -->

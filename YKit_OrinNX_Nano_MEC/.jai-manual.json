@@ -1,16 +1,12 @@
 {
   "doc_id": "JAI-UM-YKIT",
   "product": "YKit",
-  "version": "1.5.1",
+  "version": "1.6.1",
   "date": "2026-12",
   "generator": "jai-product-manual",
-  "generated_at": "2026-12-02T12:10:53.851Z",
-  "readme_sha256": "6744c13ad82ff0e0",
-  "files": [
-    "docs/YKit_manual_V1.5.1_2026-12.pdf",
-    "docs/YKit_datasheet_V1.5.1_2026-12.pdf",
-    "docs/YKit_manual_EN_V1.5.1_2026-12.pdf"
-  ],
+  "generated_at": "2026-12-04T04:07:07.221Z",
+  "readme_sha256": "783f0753c4d9d7ad",
+  "files": [],
   "images": [
     "arch-ykit.svg",
     "device-ykit-back.jpg",

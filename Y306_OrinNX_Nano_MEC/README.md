@@ -10,9 +10,9 @@
 |---|---|
 | [docs/manual.md](docs/manual.md) | 用户手册母版（Markdown，可直接在 GitHub 阅读） |
 | [docs/manual.en.md](docs/manual.en.md) | User manual (English, Markdown) |
-| [Y306_manual_V1.5.0_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y306-v1.5.0/Y306_manual_V1.5.0_2026-12.pdf) | 用户手册 PDF（V1.5.0，Release 附件） |
-| [Y306_manual_EN_V1.5.0_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y306-v1.5.0/Y306_manual_EN_V1.5.0_2026-12.pdf) | User manual PDF, English |
-| [Y306_datasheet_V1.5.0_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y306-v1.5.0/Y306_datasheet_V1.5.0_2026-12.pdf) | 规格一页纸 PDF |
+| [Y306_manual_V1.6.1_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y306-v1.6.1/Y306_manual_V1.6.1_2026-12.pdf) | 用户手册 PDF（V1.6.1，Release 附件） |
+| [Y306_manual_EN_V1.6.1_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y306-v1.6.1/Y306_manual_EN_V1.6.1_2026-12.pdf) | User manual PDF, English |
+| [Y306_datasheet_V1.6.1_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y306-v1.6.1/Y306_datasheet_V1.6.1_2026-12.pdf) | 规格一页纸 PDF |
 
 > 适配固件：y306_onxa_jp7.2.1_335Lg_RGB v3.0
 
