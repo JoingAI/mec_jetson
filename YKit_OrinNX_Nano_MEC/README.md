@@ -10,9 +10,9 @@
 |---|---|
 | [docs/manual.md](docs/manual.md) | 用户手册母版（Markdown，可直接在 GitHub 阅读） |
 | [docs/manual.en.md](docs/manual.en.md) | User manual (English, Markdown) |
-| [YKit_manual_V1.6.2_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/YKit-v1.6.2/YKit_manual_V1.6.2_2026-12.pdf) | 用户手册 PDF（V1.6.2，Release 附件） |
-| [YKit_manual_EN_V1.6.2_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/YKit-v1.6.2/YKit_manual_EN_V1.6.2_2026-12.pdf) | User manual PDF, English |
-| [YKit_datasheet_V1.6.2_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/YKit-v1.6.2/YKit_datasheet_V1.6.2_2026-12.pdf) | 规格一页纸 PDF |
+| [YKit_manual_V1.6.3_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/YKit-v1.6.3/YKit_manual_V1.6.3_2026-12.pdf) | 用户手册 PDF（V1.6.3，Release 附件） |
+| [YKit_manual_EN_V1.6.3_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/YKit-v1.6.3/YKit_manual_EN_V1.6.3_2026-12.pdf) | User manual PDF, English |
+| [YKit_datasheet_V1.6.3_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/YKit-v1.6.3/YKit_datasheet_V1.6.3_2026-12.pdf) | 规格一页纸 PDF |
 
 ## 固件
 

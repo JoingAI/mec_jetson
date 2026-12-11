@@ -1,11 +1,11 @@
 {
   "doc_id": "JAI-DS-FR02",
   "product": "FR02",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "date": "2026-12",
   "generator": "jai-product-manual",
-  "generated_at": "2026-12-11T04:37:52.013Z",
-  "readme_sha256": "fda8de85a5132381",
+  "generated_at": "2026-12-11T06:51:34.337Z",
+  "readme_sha256": "b201cf60f2418512",
   "files": [],
   "images": [
     "arch-fr02.svg",

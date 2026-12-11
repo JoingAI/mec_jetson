@@ -10,9 +10,9 @@
 |---|---|
 | [docs/manual.md](docs/manual.md) | 用户手册母版（Markdown，可直接在 GitHub 阅读） |
 | [docs/manual.en.md](docs/manual.en.md) | User manual (English, Markdown) |
-| [Y903_manual_V1.1.1_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y903-v1.1.1/Y903_manual_V1.1.1_2026-12.pdf) | 用户手册 PDF（V1.1.1，Release 附件） |
-| [Y903_manual_EN_V1.1.1_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y903-v1.1.1/Y903_manual_EN_V1.1.1_2026-12.pdf) | User manual PDF, English |
-| [Y903_datasheet_V1.1.1_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y903-v1.1.1/Y903_datasheet_V1.1.1_2026-12.pdf) | 规格一页纸 PDF |
+| [Y903_manual_V1.1.2_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y903-v1.1.2/Y903_manual_V1.1.2_2026-12.pdf) | 用户手册 PDF（V1.1.2，Release 附件） |
+| [Y903_manual_EN_V1.1.2_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y903-v1.1.2/Y903_manual_EN_V1.1.2_2026-12.pdf) | User manual PDF, English |
+| [Y903_datasheet_V1.1.2_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y903-v1.1.2/Y903_datasheet_V1.1.2_2026-12.pdf) | 规格一页纸 PDF |
 
 > 适配固件：JetPack 7.x（Thor 专用）
 

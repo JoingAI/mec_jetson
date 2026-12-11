@@ -10,9 +10,9 @@
 |---|---|
 | [docs/manual.md](docs/manual.md) | 用户手册母版（Markdown，可直接在 GitHub 阅读） |
 | [docs/manual.en.md](docs/manual.en.md) | User manual (English, Markdown) |
-| [Y303_manual_V1.1.2_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y303-v1.1.2/Y303_manual_V1.1.2_2026-12.pdf) | 用户手册 PDF（V1.1.2，Release 附件） |
-| [Y303_manual_EN_V1.1.2_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y303-v1.1.2/Y303_manual_EN_V1.1.2_2026-12.pdf) | User manual PDF, English |
-| [Y303_datasheet_V1.1.2_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y303-v1.1.2/Y303_datasheet_V1.1.2_2026-12.pdf) | 规格一页纸 PDF |
+| [Y303_manual_V1.1.3_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y303-v1.1.3/Y303_manual_V1.1.3_2026-12.pdf) | 用户手册 PDF（V1.1.3，Release 附件） |
+| [Y303_manual_EN_V1.1.3_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y303-v1.1.3/Y303_manual_EN_V1.1.3_2026-12.pdf) | User manual PDF, English |
+| [Y303_datasheet_V1.1.3_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y303-v1.1.3/Y303_datasheet_V1.1.3_2026-12.pdf) | 规格一页纸 PDF |
 
 > 适配固件：JetPack 6.2（L4T R36.4.3）
 
