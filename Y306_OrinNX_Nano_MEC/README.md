@@ -1,6 +1,7 @@
 # Y306 · Y306 边缘 AI 计算智盒
 
-6 路 GMSL 硬件级微秒同步的 Orin 边缘计算智盒，双千兆网口含 I210 PTP，12~36 V 宽压双路供电，兼容 Orin NX 与 Orin Nano。
+6 路 GMSL 微秒级同步的 Orin 边缘计算智盒，双千兆网口含 I210 PTP。
+9 ~ 36 V 宽压输入，Ignition/ACC 点火检测，兼容 NX / Nano。
 
 <!-- 本文件由 jai-product-manual 生成，请勿直接编辑；修改母版后重新发布 -->
 
@@ -10,9 +11,9 @@
 |---|---|
 | [docs/manual.md](docs/manual.md) | 用户手册母版（Markdown，可直接在 GitHub 阅读） |
 | [docs/manual.en.md](docs/manual.en.md) | User manual (English, Markdown) |
-| [Y306_manual_V1.6.2_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y306-v1.6.2/Y306_manual_V1.6.2_2026-12.pdf) | 用户手册 PDF（V1.6.2，Release 附件） |
-| [Y306_manual_EN_V1.6.2_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y306-v1.6.2/Y306_manual_EN_V1.6.2_2026-12.pdf) | User manual PDF, English |
-| [Y306_datasheet_V1.6.2_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y306-v1.6.2/Y306_datasheet_V1.6.2_2026-12.pdf) | 规格一页纸 PDF |
+| [Y306_manual_V1.6.7_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y306-v1.6.7/Y306_manual_V1.6.7_2026-12.pdf) | 用户手册 PDF（V1.6.7，Release 附件） |
+| [Y306_manual_EN_V1.6.7_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y306-v1.6.7/Y306_manual_EN_V1.6.7_2026-12.pdf) | User manual PDF, English |
+| [Y306_datasheet_V1.6.7_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/Y306-v1.6.7/Y306_datasheet_V1.6.7_2026-12.pdf) | 规格一页纸 PDF |
 
 > 适配固件：y306_onxa_jp7.2.1_335Lg_RGB v3.0
 

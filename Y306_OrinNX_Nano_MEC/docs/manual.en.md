@@ -29,7 +29,7 @@ Table 1-2 Readers and suggested chapters
 |---|---|---|
 | Structural and electrical engineers | Dimensions, mounting, power and wiring | Chapters 3, 4 |
 | Camera and algorithm engineers | GMSL connection, trigger and time synchronization | Chapters 5, 6 |
-| On-site installers | Power-up sequence, ACC logic, self-test | Chapter 4 |
+| On-site installers | Power-up sequence, Ignition/ACC logic, self-test | Chapter 4 |
 | Operations staff | Fan, logs, upgrades and troubleshooting | Chapters 8, 9 |
 
 ### 1.3 Documentation conventions
@@ -105,7 +105,7 @@ Table 3-1 External interfaces
 
 | Label | Connector | Function | Note |
 |---|---|---|---|
-| `12V-36V` | 6-pin Molex terminal | Main power + ACC | 12 ~ 36 V DC, 5 A or more recommended |
+| `12V-36V` | 6-pin Molex terminal | Main power + Ignition/ACC | 9 ~ 36 V DC, 5 A or more recommended |
 | LAN1 / LAN2 | RJ45 | Gigabit Ethernet | LAN1 is I210, supports PTP and wake-on-LAN |
 | USB | 2 × Type-A stacked | USB3.0 (compatible with 2.0) | 5 V / 1.5 A per port |
 | CAM1 ~ CAM6 | FAKRA coax | GMSL2 camera | POC supply 800 mA ~ 1 A |
@@ -252,7 +252,7 @@ Table 4-1 Packing list
 2. Mount the unit as described in section 3.7, tightening the four corner screws diagonally.
 3. Connect the GMSL cameras: align the FAKRA plug with the keyway and push it in until it clicks.
 4. Connect LAN1 to the service network and LAN2 to the commissioning or management network.
-5. Connect the `12V-36V` terminal: GND first, then the positive pole, then ACC.
+5. Connect the `12V-36V` terminal: GND first, then the positive pole, then Ignition/ACC.
 6. Check the harness for short circuits and exposed copper before applying power.
 
 > [!CAUTION]
@@ -260,10 +260,12 @@ Table 4-1 Packing list
 
 ### 4.3 Power-up and shutdown
 
-Y306 supports two ways to power on:
+Y306 accepts an Ignition/ACC signal input and is compatible with 12 V and 24 V vehicle electrical systems. A software debounce of at least 500 ms prevents false shutdown caused by ACC jitter during engine cranking.
 
-- Main power only: applying 12 ~ 36 V powers the unit on automatically.
-- Main power + ACC: the unit powers on after ACC detects a high level; about 10 s after ACC is removed it shuts down automatically, for start and stop with the vehicle.
+- **ACC ON**: the unit powers on automatically when the ignition signal is detected.
+- **ACC OFF**: a configurable sleep countdown, 10 s by default, avoids repeated restarts during short power interruptions.
+- **Always-on supply mode**: the unit also runs from main power alone, with no ignition signal connected.
+- **Sleep and wake**: sleep current is about 10 mA (measured); the unit wakes automatically and resumes operation when ACC returns.
 
 To shut down, run `sudo poweroff` first, wait until the PWR indicator goes out, then disconnect the main power, to avoid file system corruption.
 
@@ -283,7 +285,7 @@ Table 4-2 Self-test items
 
 | Item | Method | Pass criteria |
 |---|---|---|
-| Power | Read the PWR indicator and the input voltage | 12 ~ 36 V, PWR solid |
+| Power | Read the PWR indicator and the input voltage | 9 ~ 36 V, PWR solid |
 | Temperature | `tegrastats` | Below 65 °C after 30 min at idle |
 | Camera links | Enumerate V4L2 devices | All 6 present and able to output frames |
 | Ethernet | `ping` the gateway | 0 % packet loss |
@@ -605,7 +607,7 @@ Table 10-2 Interfaces and electrical
 
 | Parameter | Value |
 |---|---|
-| Input voltage | 12 ~ 36 V DC |
+| Input voltage | 9 ~ 36 V DC |
 | Recommended input current | 5 A or more |
 | Typical power consumption | ≤ 45 W (excluding camera load) |
 | Protection | Reverse-polarity protection, overvoltage clamp (> 36 V), fuse |

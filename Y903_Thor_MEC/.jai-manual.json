@@ -1,0 +1,17 @@
+{
+  "doc_id": "JAI-UM-Y903",
+  "product": "Y903",
+  "version": "1.1.1",
+  "date": "2026-12",
+  "generator": "jai-product-manual",
+  "generated_at": "2026-12-11T04:37:51.955Z",
+  "readme_sha256": "35da7391497effd7",
+  "files": [],
+  "images": [
+    "arch-y903.svg",
+    "device-y903.jpg",
+    "io-y903-front.jpg",
+    "io-y903-panels.jpg",
+    "io-y903-rear.jpg"
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "doc_id": "JAI-UM-YKIT",
   "product": "YKit",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "date": "2026-12",
   "generator": "jai-product-manual",
-  "generated_at": "2026-12-04T04:07:07.221Z",
-  "readme_sha256": "783f0753c4d9d7ad",
+  "generated_at": "2026-12-11T04:37:51.834Z",
+  "readme_sha256": "92142efcebeeb2e5",
   "files": [],
   "images": [
     "arch-ykit.svg",
