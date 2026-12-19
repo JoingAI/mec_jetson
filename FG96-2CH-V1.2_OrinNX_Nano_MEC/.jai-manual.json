@@ -1,0 +1,14 @@
+{
+  "doc_id": "JAI-UM-FG96-2CH",
+  "product": "FG96-2CH-V1.2",
+  "version": "1.0.0",
+  "date": "2026-12",
+  "generator": "jai-product-manual",
+  "generated_at": "2026-12-19T10:21:35.400Z",
+  "readme_sha256": "7cdb6dfaa72cce86",
+  "files": [],
+  "images": [
+    "arch-gmsl.svg",
+    "device-fg96-2ch.jpg"
+  ]
+}
