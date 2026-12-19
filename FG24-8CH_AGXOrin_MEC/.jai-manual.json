@@ -1,0 +1,14 @@
+{
+  "doc_id": "JAI-UM-FG24-8CH",
+  "product": "FG24-8CH",
+  "version": "1.0.0",
+  "date": "2026-12",
+  "generator": "jai-product-manual",
+  "generated_at": "2026-12-19T09:47:02.612Z",
+  "readme_sha256": "ea794aec71e5e50a",
+  "files": [],
+  "images": [
+    "arch-gmsl.svg",
+    "device-fg24-8ch.jpg"
+  ]
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="640" viewBox="0 0 1500 640">
+  <rect width="1500" height="640" fill="#ffffff"/>
+  <g font-family="'Noto Sans CJK SC','Noto Sans SC',Arial,sans-serif">
+    <rect x="40" y="90" width="300" height="210" rx="18" fill="#EDF7F3" stroke="#12A58A" stroke-width="4"/>
+    <text x="190" y="175" text-anchor="middle" font-size="30" font-weight="700" fill="#123C37">GMSL 相机</text>
+    <text x="190" y="222" text-anchor="middle" font-size="23" fill="#2D5E57">CAMERAS ×16</text>
+    <rect x="585" y="70" width="330" height="270" rx="18" fill="#F5FBF8" stroke="#0C8F77" stroke-width="4"/>
+    <text x="750" y="145" text-anchor="middle" font-size="28" font-weight="700" fill="#123C37">解串器</text>
+    <text x="750" y="183" text-anchor="middle" font-size="17" fill="#55736E">DESERIALIZER</text>
+    <text x="750" y="231" text-anchor="middle" font-size="22" fill="#2D5E57">4 × ADI MAX96712</text>
+    <text x="750" y="278" text-anchor="middle" font-size="21" fill="#55736E">GMSL2 / GMSL1</text>
+    <text x="750" y="315" text-anchor="middle" font-size="21" fill="#55736E">PoC 控制与保护</text>
+    <rect x="1130" y="70" width="330" height="270" rx="18" fill="#EDF7F3" stroke="#12A58A" stroke-width="4"/>
+    <text x="1295" y="150" text-anchor="middle" font-size="27" font-weight="700" fill="#123C37">Jetson 主机</text>
+    <text x="1295" y="188" text-anchor="middle" font-size="18" fill="#55736E">HOST</text>
+    <text x="1295" y="235" text-anchor="middle" font-size="20" fill="#2D5E57">Jetson AGX Orin 开发套件</text>
+    <text x="1295" y="276" text-anchor="middle" font-size="19" fill="#55736E">4 × 4-Lane MIPI CSI-2 v1.3</text>
+    <text x="1295" y="313" text-anchor="middle" font-size="19" fill="#55736E">V4L2 / MIPI CSI-2</text>
+    <rect x="585" y="465" width="330" height="105" rx="16" fill="#F4F7F6" stroke="#B8CEC8" stroke-width="3"/>
+    <text x="750" y="510" text-anchor="middle" font-size="23" font-weight="700" fill="#2D5E57">12 V ~ 24 V DC</text>
+    <text x="750" y="546" text-anchor="middle" font-size="19" fill="#68807B">外部电源输入</text>
+    <line x1="340" y1="195" x2="585" y2="195" stroke="#12A58A" stroke-width="6"/>
+    <line x1="915" y1="205" x2="1130" y2="205" stroke="#12A58A" stroke-width="6"/>
+    <line x1="750" y1="340" x2="750" y2="465" stroke="#B8CEC8" stroke-width="5" stroke-dasharray="10 10"/>
+    <text x="462" y="165" text-anchor="middle" font-size="19" fill="#2D5E57">同轴 + PoC</text>
+    <text x="462" y="225" text-anchor="middle" font-size="17" fill="#68807B">50 Ω</text>
+    <text x="1022" y="180" text-anchor="middle" font-size="18" fill="#2D5E57">MIPI CSI-2</text>
+    <text x="750" y="415" text-anchor="middle" font-size="18" fill="#68807B">电源经 PoC 馈入相机</text>
+  </g>
+</svg>

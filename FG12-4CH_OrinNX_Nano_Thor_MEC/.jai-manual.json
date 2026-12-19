@@ -1,0 +1,14 @@
+{
+  "doc_id": "JAI-UM-FG12-4CH",
+  "product": "FG12-4CH",
+  "version": "1.0.0",
+  "date": "2026-12",
+  "generator": "jai-product-manual",
+  "generated_at": "2026-12-19T09:56:09.534Z",
+  "readme_sha256": "b90aa1b2fc7a5017",
+  "files": [],
+  "images": [
+    "arch-gmsl.svg",
+    "device-fg12-4ch.jpg"
+  ]
+}

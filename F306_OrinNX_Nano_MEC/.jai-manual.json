@@ -1,0 +1,19 @@
+{
+  "doc_id": "JAI-UM-F306",
+  "product": "F306",
+  "version": "1.0.0",
+  "date": "2026-12",
+  "generator": "jai-product-manual",
+  "generated_at": "2026-12-19T09:47:02.214Z",
+  "readme_sha256": "7762ed16ad553533",
+  "files": [],
+  "images": [
+    "arch-f306.svg",
+    "cam-check-f306.svg",
+    "cam-f306.jpg",
+    "device-f306.jpg",
+    "dim-f306.png",
+    "io-f306.jpg",
+    "io-wiring-f306.svg"
+  ]
+}

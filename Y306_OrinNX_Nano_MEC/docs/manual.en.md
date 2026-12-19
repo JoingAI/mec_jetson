@@ -17,7 +17,7 @@ Table 1-1 Applicable models
 | Model | SoM | Memory | AI performance (Super / Standard) | Module power consumption |
 |---|---|---|---|---|
 | Y306-NX16 | Jetson Orin NX 16 GB | 16 GB LPDDR5 ECC | 157 / 100 TOPS | 40 W |
-| Y306-NX8 | Jetson Orin NX 8 GB | 8 GB LPDDR5 ECC | 117 / 70 TOPS | 25 W |
+| Y306-NX8 | Jetson Orin NX 8 GB | 8 GB LPDDR5 ECC | 117 / 70 TOPS | 40 W |
 | Y306-Nano8 | Jetson Orin Nano 8 GB | 8 GB LPDDR5 ECC | 67 / 40 TOPS | 25 W |
 | Y306-Nano4 | Jetson Orin Nano 4 GB | 4 GB LPDDR5 ECC | 34 / 20 TOPS | 25 W |
 
@@ -108,7 +108,7 @@ Table 3-1 External interfaces
 | `12V-36V` | 6-pin Molex terminal | Main power + Ignition/ACC | 9 ~ 36 V DC, 5 A or more recommended |
 | LAN1 / LAN2 | RJ45 | Gigabit Ethernet | LAN1 is I210, supports PTP and wake-on-LAN |
 | USB | 2 × Type-A stacked | USB3.0 (compatible with 2.0) | 5 V / 1.5 A per port |
-| CAM1 ~ CAM6 | FAKRA coax | GMSL2 camera | POC supply 800 mA ~ 1 A |
+| CAM1 ~ CAM6 | FAKRA coax | GMSL2 camera | POC up to 12 V / 1 A per channel |
 | RS485 | 4-pin terminal | Isolated RS485 + 5 V output | Brought out separately, not shared with the 20-pin |
 | 20Pin | 2 × 10-pin, 3.5 mm | Isolated IO and audio | See Table 3-2 for the definition |
 | HDMI | Type-A | HDMI 2.0 (compatible with 1.4) | Output only |
@@ -157,6 +157,8 @@ Table 3-4 Camera channels and deserializer mapping
 | CAM1 ~ CAM4 | MAX96724 | 4 channels, supports Tunnel mode and external trigger |
 | CAM5 ~ CAM6 | MAX9296 | 2 channels, supports external trigger |
 
+The FAKRA camera ports support JoingAI custom cables up to 33 m; check the power budget and link margin for the actual cable length and camera load.
+
 Only one trigger mode is recommended at a time: all external trigger or all software trigger. When mixing them, configure the trigger source for each channel separately in the Sync SDK.
 
 ### 3.6 Indicators and buttons
@@ -186,14 +188,14 @@ Table 3-6 Power budget
 
 | Branch | Basis | Estimated power |
 |---|---|---|
-| Unit | Typical power consumption ≤ 45 W | 45 W |
-| Camera POC | 6 channels × 800 mA ~ 1 A, at 12 V | 58 ~ 72 W |
+| Unit | Typical power consumption 45 W (excluding peripherals) | 45 W |
+| Camera POC | 6 channels × 12 V / 1 A (worst case) | 72 W |
 | USB | 2 ports × 5 V / 1.5 A | 15 W |
 | 5 V output (4-pin) | According to the external load | Determined by the load |
 | Total | Excluding the 5 V external load | About 118 ~ 132 W |
 | Recommended supply | Total × 1.2 margin | 12 V / 12 A or 24 V / 6 A |
 
-When fewer than 6 cameras are connected, or the camera current is below 800 mA, the figure can be reduced according to the actual number of channels. Select the fuse at 1.5 times the rated current of the power supply.
+When fewer than 6 cameras are connected, or the camera current is below 1 A, the figure can be reduced according to the actual number of channels. Select the fuse at 1.5 times the rated current of the power supply.
 
 ### 3.8 Panel silkscreen reference
 
@@ -596,7 +598,7 @@ Table 10-1 Compute and storage
 | CPU | 8-core A78AE | 6-core A78AE | 6-core A78AE | 6-core A78AE |
 | GPU | 1024 CUDA (Ampere) | 1024 CUDA (Ampere) | 1024 CUDA (Ampere) | 512 CUDA (Ampere) |
 | AI performance | 157 / 100 TOPS | 117 / 70 TOPS | 67 / 40 TOPS | 34 / 20 TOPS |
-| Module power | 40 W | 25 W | 25 W | 25 W |
+| Module power | 40 W | 40 W | 25 W | 25 W |
 | Memory | 16 GB LPDDR5 ECC | 8 GB LPDDR5 ECC | 8 GB LPDDR5 ECC | 4 GB LPDDR5 ECC |
 | Storage | M.2 Key M 2280, PCIe x4 NVMe (Orin NX: Gen4 16 GT/s; Orin Nano: Gen3 8 GT/s) | Same | Same | Same |
 | Operating system | Ubuntu + JetPack SDK | Same | Same | Same |
@@ -609,9 +611,9 @@ Table 10-2 Interfaces and electrical
 |---|---|
 | Input voltage | 9 ~ 36 V DC |
 | Recommended input current | 5 A or more |
-| Typical power consumption | ≤ 45 W (excluding camera load) |
+| Typical power consumption | 45 W (excluding peripherals) |
 | Protection | Reverse-polarity protection, overvoltage clamp (> 36 V), fuse |
-| Camera power | POC 800 mA ~ 1 A per port |
+| Camera power | POC up to 12 V / 1 A per port |
 | Wake on LAN | LAN1 (I210) supports WoL |
 | USB power | 5 V / 1.5 A per port |
 | Audio output | 5 W / 8 W speaker |
@@ -668,10 +670,10 @@ Table B-1 Ordering information
 | Model | Configuration | Service | Standard accessories |
 |---|---|---|---|
 | Y306-NX16 | Orin NX 16 GB / 40 W | Full professional FAE support | Power terminal, 20-pin terminal, quick start card |
-| Y306-NX8 | Orin NX 8 GB / 25 W | Full professional FAE support | Same as above |
+| Y306-NX8 | Orin NX 8 GB / 40 W | Full professional FAE support | Same as above |
 | Y306-Nano8 | Orin Nano 8 GB / 25 W | Full professional FAE support | Same as above |
 | Y306-Nano4 | Orin Nano 4 GB / 25 W | Full professional FAE support | Same as above |
-| Options | WiFi, 4G/5G, GNSS / RTK, metal enclosure | Configured per order |
+| Options | WiFi, 4G/5G, GPS, RTK, metal enclosure | Configured per order |
 
 ## Appendix C Safety and Compliance
 

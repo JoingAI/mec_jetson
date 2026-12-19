@@ -47,7 +47,7 @@ Table 1-3 Related documents
 |---|---|---|
 | JAI-DS-Y903 | Y903 specification sheet | Selection and quoting |
 | JAI-AN-Y903-CAM | GMSL2 camera integration note | Camera selection and link tuning |
-| JAI-AN-Y903-TIME | Time synchronization application note | PPS / PTP / GNSS configuration |
+| JAI-AN-Y903-TIME | Time synchronization application note | PPS / PTP / GPS configuration |
 
 ## 2 Product Overview
 
@@ -224,7 +224,7 @@ The isolated IO provides two inputs and two outputs, with a selectable 3.3 V / 5
 
 ### 5.6 Time synchronization
 
-The unit supports one PPS input and one PPS output (driven by the MCU), and PTP / gPTP network time synchronization. The GNSS module is a U-Blox F9K with dual-band RTK and a positioning accuracy better than 1 cm (open sky).
+The unit supports one PPS input and one PPS output (driven by the MCU), and PTP / gPTP network time synchronization. Positioning is GPS-based with optional dual-band RTK (U-Blox F9K); in RTK mode the accuracy is better than 1 cm (open sky).
 
 ### 5.7 Power modes and fan
 
@@ -274,7 +274,7 @@ The 12 cameras are connected over GMSL2 and decoded by the Thor hardware decoder
 
 ### 7.2 Vehicle-road cooperation
 
-In a roadside cabinet deployment, the 10GbE port connects to the roadside switch and the 1GbE ports to the local commissioning network. GNSS provides PPS and UTC time, and the unit acts as a regional time source for downstream devices.
+In a roadside cabinet deployment, the 10GbE port connects to the roadside switch and the 1GbE ports to the local commissioning network. The GPS module provides PPS and UTC time, and the unit acts as a regional time source for downstream devices.
 
 ## 8 Maintenance and Upgrades
 

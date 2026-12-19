@@ -76,7 +76,7 @@ Table 1-3 Related documents
 The unit is powered through the front DC jack: 5.5 mm outer diameter, 2.5 mm pin, centre positive.
 
 > [!WARNING]
-> Warning: use an adapter within 9 V ~ 24 V; 19 V / 3.5 A is recommended. Input above 25 V trips the over-voltage protection, and repeated tripping shortens component life.
+> Warning: use an adapter within 9 V ~ 24 V; 19 V / 3.5 A is recommended. Over-voltage protection acts when the input leaves the specified range, and repeated triggering shortens component life.
 
 > [!CAUTION]
 > Caution: never use an adapter of reversed polarity or unknown voltage. Reverse-polarity protection prevents destruction, not surge damage to internal devices.
@@ -88,7 +88,9 @@ The enclosure is conductive — touch it first to discharge.
 
 ### 2.4 Environment
 
-Operating temperature -10 °C ~ +50 °C, storage -20 °C ~ +70 °C, humidity 5 % ~ 95 % (non-condensing).
+Operating temperature -10 °C ~ +60 °C, storage -20 °C ~ +70 °C, humidity 5 % ~ 95 % (non-condensing).
+
+Measured on a sample (2026-12): CPU 54 °C and GPU 56 °C at 25 °C ambient under a 38 W full load (Orin NX Super mode); boots at -10 °C and runs continuously.
 
 Keep the top intake and the side exhaust unobstructed, with at least 20 mm clearance. The enclosure
 is not waterproof; do not expose it to rain or wash it down.
@@ -105,7 +107,7 @@ with sales.
 ### 3.1 Positioning
 
 Y303 fits the YKit carrier and a Jetson Orin module into an aluminium enclosure and exposes only the
-most used interfaces: one DC input, HDMI, two USB ports, one GbE port and one Type-C. The 40-pin and
+most used interfaces: one DC input, HDMI, four USB ports, one GbE port and one Type-C. The 40-pin and
 16-pin headers are routed out through latching IDC connectors on the side. A single DC input feeds the
 whole unit; cameras and expansion devices are powered internally, so no extra power distribution board
 is needed on site.
@@ -137,9 +139,9 @@ Figure 3-2 shows the side view with the ribbon exits and cooling fins.
 
 ### 3.4 Differences from the YKit Carrier
 
-The unit is not the carrier dropped into a box: only two USB-A ports are exposed (the carrier has
-four), the CSI camera connectors are not routed out, and the 40-pin / 16-pin headers are replaced by
-latching IDC connectors on a ribbon. For direct CSI cameras or four USB ports, use the YKit carrier.
+The unit is not the carrier dropped into a box: all four USB-A ports of the carrier are exposed, the
+MIPI connectors stay unopened by default so MIPI cameras are not supported, and the 40-pin / 16-pin
+headers are replaced by latching IDC connectors on a ribbon. For direct MIPI cameras, use the YKit carrier.
 
 ## 4 Specifications
 
@@ -152,13 +154,15 @@ Table 4-1 Main specifications
 | Module | Jetson Orin Nano 4 GB / 8 GB, Orin NX 8 GB / 16 GB |
 | AI performance | 157 / 117 / 67 / 34 TOPS (SUPER mode, INT8) |
 | Memory | Follows module, LPDDR5 |
-| Storage | 2 × M.2 Key M (x4 + x2; generation follows the module: Orin NX Gen4 16 GT/s / Orin Nano Gen3 8 GT/s) + 1 × M.2 Key E |
+| Storage | 2 × M.2 Key M (x4 + x2; generation follows the module: Orin NX Gen4 16 GT/s / Orin Nano Gen3 8 GT/s) |
 | Display | 1 × HDMI 2.0, up to 4K 60 fps |
-| USB | 2 × USB 3.0 Type-A; 1 × USB 3.2 Type-C (recovery) |
+| USB | 4 × USB 3.2 Type-A + 1 × USB 3 Type-C (recovery) |
 | Network | 1 × RJ45 GbE (10/100/1000 Mbps) |
 | Expansion | 1 × 40-pin, 1 × 16-pin, latching IDC via ribbon |
-| Antenna | 2 × SMA (WiFi / Bluetooth) |
+| Wireless | WiFi 1 × M.2 Key E (optional) |
+| Antenna | 2 × SMA (used with optional WiFi) |
 | Operating system | Ubuntu + NVIDIA JetPack SDK (pre-installed) |
+| Installation and upgrade | NVIDIA SDK Manager (USB-C or network) |
 
 ### 4.2 Power
 
@@ -169,7 +173,7 @@ Table 4-2 Power and protection
 | Input voltage | 9 V ~ 24 V DC | Below 9 V start-up not guaranteed |
 | Recommended adapter | 19 V / 3.5 A | Size for actual load when cameras are added |
 | Max input current | 3.5 A | Limited by jack and protection circuit |
-| Over-voltage | 25 V cut-off | Re-power to recover |
+| Over-voltage | Provided | Re-power after triggering |
 | Reverse polarity | Protected | No start, no damage |
 | DC jack | 5.5 mm OD / 2.5 mm pin | Centre positive |
 
@@ -188,7 +192,7 @@ Table 4-3 Mechanical and environmental
 | Weight | To be confirmed | With module, without adapter |
 | Enclosure | 2.0 mm aluminium + extrusion | Sand-blasted, anodised, laser marked |
 | Mounting | 2 × stainless brackets | Four-point fixing |
-| Operating temperature | -10 °C ~ +50 °C | Inherited from carrier; unit thermal test pending |
+| Operating temperature | -10 °C ~ +60 °C | -10 °C cold boot verified; +60 °C is theoretical, not measured |
 | Storage temperature | -20 °C ~ +70 °C | No battery-type accessory |
 | Humidity | 5 % ~ 95 % | Non-condensing |
 | IP rating | To be confirmed | Not waterproof, no IP test performed |
@@ -197,7 +201,7 @@ Table 4-3 Mechanical and environmental
 
 ### 5.1 Front Panel
 
-Figure 5-1 shows the front panel: DC input, HDMI, two USB 3.0 ports, GbE and Type-C from left to right.
+Figure 5-1 shows the front panel: DC input, HDMI, two stacked dual USB 3.2 pairs (four ports in total), GbE and Type-C from left to right.
 
 ![Figure 5-1 Front panel layout](assets/img/device-y303-front.jpg)
 
@@ -207,9 +211,9 @@ Table 5-1 Front panel interfaces
 |---|---|---|---|
 | 9-24V | DC jack | Unit power | Centre positive, 5.5 / 2.5 mm |
 | HDMI | HDMI 2.0 | Display out | Up to 4K 60 fps |
-| USB3.0 | Type-A ×2 | Peripherals | Two of the carrier's four ports |
+| USB3.2 | Type-A ×4 | Peripherals | Two stacked pairs, four ports in total |
 | LAN | RJ45 | Gigabit Ethernet | Link and activity LEDs |
-| TYPE-C | USB Type-C | Debug and recovery | Recovery mode when connected to a host |
+| TYPE-C | USB3 Type-C | Debug and recovery | Recovery mode when connected to a host |
 
 ### 5.2 Side Expansion Ports
 
@@ -306,7 +310,7 @@ This chapter states what Y303 does in power, thermal, structure and connection, 
 | Measure | Problem solved |
 |---|---|
 | 9 V ~ 24 V wide input | One unit for 12 V vehicle and 24 V industrial systems, tolerant of start-up dips |
-| 25 V over-voltage cut-off | Cuts power on wrong adapters or vehicle load dump, protecting downstream |
+| Over-voltage protection | Protects downstream on wrong adapters or vehicle load dump |
 | Reverse polarity protection | Mis-wired field installation does not destroy the unit |
 | Single DC input | One wiring point, fewer mis-connections and loose terminals |
 | Dedicated rear-cover aluminium block | Conducts the local hot spot of the power device separately |
@@ -317,8 +321,16 @@ The T2 copper block contacts the module, three flattened heat pipes carry heat t
 a 6015 fan draws air from the top. This chain moves heat **from the die to the outside of the
 enclosure**; it does not raise the maximum ambient temperature at which the module can run.
 
-> [!WARNING]
-> Warning: the unit has not been through thermal cycling or full-load thermal testing. The temperature range in Chapter 4 is inherited from the carrier; sustained load at +50 °C must be verified before any commitment is made.
+Table 8-1 Measured unit temperatures
+
+| Ambient | Point | Result |
+|---|---|---|
+| 25 °C, 38 W full load (Orin NX Super) | CPU | 54 °C |
+| 25 °C, 38 W full load (Orin NX Super) | GPU | 56 °C |
+| -10 °C | Cold boot | Boots and runs continuously |
+
+> [!NOTE]
+> Note: the above covers 25 °C at a 38 W full load and -10 °C cold boot with continuous running. +60 °C, thermal cycling and temperature shock have not been measured; +60 °C is theoretical, and sustained load at the extremes needs a follow-up test.
 
 ### 8.3 Structure and Mounting
 

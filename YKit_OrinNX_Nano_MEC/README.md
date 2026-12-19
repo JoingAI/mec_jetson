@@ -1,6 +1,6 @@
 # YKit · YKit 边缘 AI 计算套件
 
-面向 Jetson Orin Nano / NX 的 100 mm × 79 mm 载板套件，双 M.2、双 CSI、40-Pin 扩展与 9 V ~ 24 V 宽压输入。
+面向工业、安防、教育等现场的 100 mm × 79 mm Jetson Orin 载板套件，9 V ~ 24 V 宽压、双 CSI、双 M.2。
 
 <!-- 本文件由 jai-product-manual 生成，请勿直接编辑；修改母版后重新发布 -->
 
@@ -10,9 +10,9 @@
 |---|---|
 | [docs/manual.md](docs/manual.md) | 用户手册母版（Markdown，可直接在 GitHub 阅读） |
 | [docs/manual.en.md](docs/manual.en.md) | User manual (English, Markdown) |
-| [YKit_manual_V1.6.3_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/YKit-v1.6.3/YKit_manual_V1.6.3_2026-12.pdf) | 用户手册 PDF（V1.6.3，Release 附件） |
-| [YKit_manual_EN_V1.6.3_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/YKit-v1.6.3/YKit_manual_EN_V1.6.3_2026-12.pdf) | User manual PDF, English |
-| [YKit_datasheet_V1.6.3_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/YKit-v1.6.3/YKit_datasheet_V1.6.3_2026-12.pdf) | 规格一页纸 PDF |
+| [YKit_manual_V1.0.0_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/YKit-V1.0.0/YKit_manual_V1.0.0_2026-12.pdf) | 用户手册 PDF（V1.0.0，Release 附件） |
+| [YKit_manual_EN_V1.0.0_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/YKit-V1.0.0/YKit_manual_EN_V1.0.0_2026-12.pdf) | User manual PDF, English |
+| [YKit_datasheet_V1.0.0_2026-12.pdf](https://github.com/JoingAI/mec_jetson/releases/download/YKit-V1.0.0/YKit_datasheet_V1.0.0_2026-12.pdf) | 规格一页纸 PDF |
 
 ## 固件
 

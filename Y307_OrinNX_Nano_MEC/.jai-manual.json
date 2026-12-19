@@ -1,0 +1,20 @@
+{
+  "doc_id": "JAI-UM-Y307",
+  "product": "Y307",
+  "version": "1.0.0",
+  "date": "2026-12",
+  "generator": "jai-product-manual",
+  "generated_at": "2026-12-19T09:47:03.020Z",
+  "readme_sha256": "94f606785d58a608",
+  "files": [],
+  "images": [
+    "arch-y306.svg",
+    "cam-check-y306.svg",
+    "cam-y306.jpg",
+    "device-y306.jpg",
+    "dim-y306.png",
+    "io-wiring-y306.svg",
+    "io-y306.jpg",
+    "net-topology-y306.svg"
+  ]
+}

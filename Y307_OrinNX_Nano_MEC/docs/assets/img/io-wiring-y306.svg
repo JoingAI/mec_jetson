@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" width="640" height="430" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 z" fill="#0E9384"/>
+    </marker>
+    <style>
+      .card { fill:#fff; stroke:#DCE5E1; stroke-width:1.2 }
+      .dev { fill:#E3F4F1; stroke:#0E9384; stroke-width:1.4 }
+      .part { fill:#F1F5F4; stroke:#B9C9C4; stroke-width:1.2 }
+      .h { font-size:15px; fill:#0A6F64; font-weight:700 }
+      .t { font-size:14px; fill:#0C1B24; text-anchor:middle }
+      .ts { font-size:11.5px; fill:#43575F; text-anchor:middle }
+      .w { stroke:#0C1B24; stroke-width:1.6; fill:none }
+      .bus { stroke:#0E9384; stroke-width:1.8; fill:none }
+      .lbl { font-size:11.5px; fill:#43575F }
+    </style>
+  </defs>
+
+  <!-- ============ 卡片 1：DI ============ -->
+  <rect class="card" x="8" y="8" width="624" height="128" rx="8"/>
+  <text class="h" x="26" y="34">① DI · 干接点输入</text>
+
+  <rect class="dev" x="40" y="56" width="96" height="48" rx="5"/>
+  <text class="t" x="88" y="78">Y306</text>
+  <text class="ts" x="88" y="94">DI+ / DI−</text>
+
+  <path class="w" d="M136 70 L210 70"/>
+  <path class="w" d="M136 92 L210 92"/>
+  <circle cx="212" cy="70" r="3.5" fill="#0C1B24"/>
+  <circle cx="212" cy="92" r="3.5" fill="#0C1B24"/>
+  <path class="w" d="M215 70 L250 86"/>
+  <text class="ts" x="240" y="60">开关</text>
+  <path class="w" d="M250 86 L250 92"/>
+
+  <text class="ts" x="330" y="70" style="text-anchor:start">闭合即有效，无需外部供电</text>
+  <text class="ts" x="330" y="90" style="text-anchor:start">湿接点（带电）须串限流电阻</text>
+  <text class="ts" x="330" y="110" style="text-anchor:start">参考地为隔离 GND（Pin6）</text>
+
+  <!-- ============ 卡片 2：DO ============ -->
+  <rect class="card" x="8" y="146" width="624" height="128" rx="8"/>
+  <text class="h" x="26" y="172">② DO · 开漏驱动继电器</text>
+
+  <rect class="dev" x="40" y="196" width="96" height="46" rx="5"/>
+  <text class="t" x="88" y="216">Y306</text>
+  <text class="ts" x="88" y="232">DO（开漏）</text>
+
+  <!-- DO → 线圈 → +24 V -->
+  <path class="w" d="M136 219 L196 219"/>
+  <rect class="part" x="196" y="201" width="56" height="36" rx="4"/>
+  <text class="ts" x="224" y="223">线圈</text>
+  <path class="w" d="M252 219 L286 219"/>
+  <text class="ts" x="298" y="223" style="text-anchor:start">+24 V</text>
+
+  <!-- 续流二极管：并联在线圈上 -->
+  <path class="w" d="M196 201 L196 190 L252 190 L252 201"/>
+  <path class="w" d="M218 186 L218 194"/>
+  <path class="w" d="M214 190 L222 190 L218 186"/>
+  <text class="ts" x="224" y="182">续流二极管</text>
+
+  <text class="ts" x="360" y="196" style="text-anchor:start">继电器与指示灯必须并续流二极管</text>
+  <text class="ts" x="360" y="214" style="text-anchor:start">开漏输出须外接上拉 1 kΩ ~ 4.7 kΩ</text>
+  <text class="ts" x="360" y="232" style="text-anchor:start">负载超过 100 mA 改用中间继电器</text>
+
+  <!-- ============ 卡片 3：总线 ============ -->
+  <rect class="card" x="8" y="284" width="624" height="136" rx="8"/>
+  <text class="h" x="26" y="310">③ RS485 / CAN · 终端匹配</text>
+
+  <rect class="dev" x="40" y="336" width="76" height="40" rx="5"/>
+  <text class="ts" x="78" y="361">节点 A</text>
+
+  <rect class="dev" x="524" y="336" width="76" height="40" rx="5"/>
+  <text class="ts" x="562" y="361">节点 B</text>
+
+  <path class="bus" d="M116 348 L524 348"/>
+  <path class="bus" d="M116 366 L524 366"/>
+
+  <rect class="part" x="124" y="340" width="10" height="34" rx="1"/>
+  <rect class="part" x="506" y="340" width="10" height="34" rx="1"/>
+  <text class="ts" x="129" y="332">120 Ω</text>
+  <text class="ts" x="511" y="332">120 Ω</text>
+
+  <text class="ts" x="320" y="332">双绞屏蔽线，A/B 不可对调</text>
+  <text class="ts" x="320" y="392">两端各 120 Ω，支线 ≤ 0.3 m，屏蔽层单端接地</text>
+  <text class="ts" x="320" y="410">中间节点不接终端电阻</text>
+</svg>

@@ -1,11 +1,11 @@
 {
   "doc_id": "JAI-UM-Y903",
   "product": "Y903",
-  "version": "1.1.2",
+  "version": "1.0.0",
   "date": "2026-12",
   "generator": "jai-product-manual",
-  "generated_at": "2026-12-11T06:51:34.284Z",
-  "readme_sha256": "99aacc16a3a404c9",
+  "generated_at": "2026-12-19T09:47:03.137Z",
+  "readme_sha256": "f0044221fcab5a68",
   "files": [],
   "images": [
     "arch-y903.svg",

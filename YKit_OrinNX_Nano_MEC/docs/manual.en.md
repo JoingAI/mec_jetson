@@ -45,7 +45,7 @@ This manual marks content that needs special attention with three labels:
 > [!NOTE]
 > Note: supplementary explanation of an operation, or a cross-reference to another chapter. No action is required.
 
-Units and symbols: keep one half-width space between a value and its unit (for example 19 V, 3.5 A); write temperature ranges as `-10 °C ~ +50 °C`; Gbps denotes bit rate and GB denotes Byte capacity; pin names and commands use a monospace font.
+Units and symbols: keep one half-width space between a value and its unit (for example 19 V, 3.5 A); write temperature ranges as `0 °C ~ +35 °C`; Gbps denotes bit rate and GB denotes Byte capacity; pin names and commands use a monospace font.
 
 ### 1.4 Related documents
 
@@ -72,7 +72,7 @@ Table 1-3 Related documents
 The carrier board is powered through the DC jack (J401), 5.5 mm outer diameter, 2.5 mm centre pin, centre positive.
 
 > [!WARNING]
-> Caution: use only an adapter rated 9 V ~ 24 V; 19 V / 3.5 A is recommended. Above 25 V the overvoltage protection cuts the supply, but repeated triggering shortens component life.
+> Caution: use only an adapter rated 9 V ~ 24 V; 19 V / 3.5 A is recommended. Over-voltage protection acts when the input leaves the specified range; repeated triggering shortens component life.
 
 > [!CAUTION]
 > Warning: never use an adapter of reversed polarity or unknown voltage. The reverse-polarity protection only prevents catastrophic failure; it does not guarantee that internal components are immune to surge stress.
@@ -83,9 +83,9 @@ The carrier board contains ESD-sensitive devices. Observe the following: keep bo
 
 ### 2.4 Environmental requirements
 
-Operating temperature -10 °C ~ +50 °C, storage temperature -20 °C ~ +70 °C, relative humidity 5 % ~ 95 % (non-condensing). Ensure unobstructed airflow through the fan inlet and outlet, and leave at least 20 mm clearance on all sides.
+Operating temperature 0 °C ~ +35 °C (room temperature), storage temperature -20 °C ~ +70 °C, relative humidity 5 % ~ 95 % (non-condensing). Ensure unobstructed airflow through the fan inlet and outlet, and leave at least 20 mm clearance on all sides.
 
-Operation outside these ranges requires dedicated validation: below -10 °C the module may fail to boot, above +50 °C the module throttles, and prolonged high-temperature operation shortens component life.
+The carrier board has no enclosure or system-level airflow, so the temperature range is specified for room-temperature use. Wide-temperature or high-load deployments require enclosure, airflow and thermal validation before being committed; refer to the Y303 unit (-10 °C cold boot verified).
 
 ### 2.5 Certification status
 
@@ -101,7 +101,7 @@ No enclosure is supplied; the OEM decides the thermal solution. A 4-pin PWM fan 
 
 Two things separate YKit from a generic Jetson carrier board: **power** and **cameras**.
 
-- **Power**: 9 V ~ 24 V DC wide-range input covering both 12 V and 24 V sites, with 25 V over-voltage cutoff and reverse-polarity protection, so the system does not need another DC-DC stage.
+- **Power**: 9 V ~ 24 V DC wide-range input covering both 12 V and 24 V sites, with over-voltage and reverse-polarity protection, so the system does not need another DC-DC stage.
 - **Cameras**: two CSI ports routed to 22-pin FPC; with a GMSL capture board the kit takes 4 GMSL cameras, up to 8 MP each, over coaxial cable up to 33 m; POC delivers up to 800 mA ~ 1 A per channel and 3 A per board, enough to drive high-power RGB-D cameras and LiDAR directly.
 
 ### 3.2 YKit GMSL development kit
@@ -159,9 +159,9 @@ Table 3-3 Key capabilities
 
 | Capability | Specification | What it means for the OEM |
 |---|---|---|
-| Wide-range input | 9 V ~ 24 V DC, 25 V over-voltage cutoff, reverse-polarity protection | Draw power directly from 12 V or 24 V on site, without an extra DC-DC stage |
+| Wide-range input | 9 V ~ 24 V DC, over-voltage and reverse-polarity protection | Draw power directly from 12 V or 24 V on site, without an extra DC-DC stage |
 | CSI / GMSL expansion | 2 × 22-pin CSI; 4 cameras with a capture board, up to 8 MP each | One unit carries 4 HD cameras, cables up to 33 m |
-| Storage expansion | 2 × M.2 Key M (x4 / x2) + 1 × M.2 Key E | System and data disks separated; WiFi / BT can be added |
+| Storage expansion | 2 × M.2 Key M (x4 / x2) + 1 × M.2 Key E | System and data disks separated; WiFi / BT optional |
 | Expansion headers | 40-pin + 12-pin | Direct connection to HATs, sensors and system control signals |
 
 Limits are stated up front to keep acceptance discussions short:
@@ -169,6 +169,11 @@ Limits are stated up front to keep acceptance discussions short:
 1. 8 MP is a **resolution ceiling**, not "8 MP at full frame rate". The real limit is set by the link rate (GMSL2 3 Gbps / 6 Gbps) and the channel count of the capture board; size bandwidth as resolution × frame rate × bit depth.
 2. 33 m is a **cable-length ceiling**. Thinner cable and higher link rates reduce it; above 20 m, verify the link with an eye diagram.
 3. 3 A is the **total board POC budget**, not per channel. Budget total power and thermal when several high-power cameras start together.
+
+Against the Jetson Orin Nano Super Dev Kit, YKit matches function and dimensions, with two deliberate differences:
+
+- **Power input is extended to 9 V ~ 24 V**, covering 12 V / 24 V sites, with over-voltage and reverse-polarity protection.
+- **Display uses HDMI 2.0**, up to 4K 60 fps.
 
 ## 4 Specifications
 
@@ -180,17 +185,19 @@ Table 4-1 Main specifications
 |---|---|
 | Processor module | Compatible with Jetson Orin Nano (up to 67 TOPS) and Orin NX (up to 157 TOPS) |
 | Memory | Supplied by the module: Orin Nano 4 GB / 8 GB, Orin NX 8 GB / 16 GB LPDDR5 |
-| Storage | 2 × M.2 Key M (x4 + x2; generation follows the module: Orin NX Gen4 16 GT/s / Orin Nano Gen3 8 GT/s); 1 × M.2 Key E |
+| Storage | 2 × M.2 Key M (x4 + x2; generation follows the module: Orin NX Gen4 16 GT/s / Orin Nano Gen3 8 GT/s) |
 | Display | 1 × HDMI 2.0, up to 4K 60 fps |
-| USB | 1 × USB 3.2 Type-C (supports recovery mode); 4 × USB 3.2 Type-A |
+| USB | 4 × USB 3.2 Type-A + 1 × USB 3 Type-C (supports recovery mode) |
 | Ethernet | 1 × RJ45 Gigabit (10/100/1000 Mbps) |
+| WiFi | 1 × M.2 Key E (optional) |
 | Camera | 2 × MIPI CSI-2 22-pin, 0.5 mm pitch |
 | Expansion | 1 × 40-pin header; 1 × 12-pin header |
-| CAN | 1 × 4-pin header (not populated by default) |
+| CAN FD | 1 × 4Pin header (external CAN transceiver required) |
 | Fan | 1 × 4-pin PWM, 5 V DC, with tachometer feedback |
 | RTC | 1 × 2-pin, 1.25 mm pitch |
 | Indicator | Power LED |
 | Operating system | Ubuntu + NVIDIA JetPack SDK (pre-installed) |
+| Installation and upgrade | NVIDIA SDK Manager (USB-C or network) |
 
 ### 4.2 Electrical parameters
 
@@ -201,7 +208,7 @@ Table 4-2 Power and protection
 | Input voltage | 9 V ~ 24 V DC | Operation outside this range is not guaranteed |
 | Recommended adapter | 19 V / 3.5 A | Size the peak load according to the module configuration |
 | Maximum input current | 3.5 A | Limited by the DC jack and protection circuit |
-| Overvoltage protection | Cut-off at 25 V | Recovery requires disconnecting and re-applying power |
+| Over-voltage protection | Provided | Disconnect and re-apply power after triggering |
 | Reverse polarity | Supported | Reverse connection does not power up and does not damage the board |
 | DC jack | 5.5 mm outer diameter / 2.5 mm centre pin | Centre positive |
 
@@ -215,7 +222,7 @@ Table 4-3 Mechanical and environmental
 |---|---|---|
 | Carrier board size | 100 mm × 79 mm | Excluding connectors and module |
 | Weight | Approx. 0.072 kg | Carrier board only |
-| Operating temperature | -10 °C ~ +50 °C | Requires unobstructed airflow |
+| Operating temperature | 0 °C ~ +35 °C | Room temperature; wide range needs enclosure design |
 | Storage temperature | -20 °C ~ +70 °C | Excluding battery-type accessories |
 | Fan life | 65 000 h | 40 °C ambient, continuous operation |
 | Relative humidity | 5 % ~ 95 % | Non-condensing |
@@ -247,14 +254,14 @@ Table 5-1 Connector index
 | CON500 | USB Type-A ×2 | USB 3.2, stacked dual port | Front |
 | CON501 | USB Type-A ×2 | USB 3.2, stacked dual port | Front |
 | CON600 | RJ45 | Gigabit Ethernet | Front |
-| J501 | USB Type-C | USB 3.2, supports recovery mode | Front |
+| J501 | USB Type-C | USB 3, supports recovery mode | Front |
 | J201 | 22-pin FPC | CSI camera connector 1 (CAM1) | Front |
 | J202 | 22-pin FPC | CSI camera connector 0 (CAM0) | Front |
 | J603 | 40-pin header | GPIO expansion | Front |
 | J602 | 4-pin header | PWM fan | Front |
-| J102 | 4-pin header | CAN transceiver (not populated by default) | Rear |
+| J102 | 4Pin header | CAN FD interface (external CAN transceiver required) | Rear |
 | J103 | 12-pin header | System control signals | Rear |
-| J711 | M.2 Key E | WiFi / BT module or Key.E SSD | Rear |
+| J711 | M.2 Key E | Optional WiFi / BT module, or Key.E SSD | Rear |
 | J702 | M.2 Key M | NVMe SSD, PCIe x2 | Rear |
 | J703 | M.2 Key M | NVMe SSD, PCIe x4 (recommended as system drive) | Rear |
 | J100 | 2-pin header | RTC backup battery | Rear |
@@ -420,7 +427,7 @@ Table 6-6 CAN pins
 | 3 | CAN_RX | I | CAN receive, 3.3 V level |
 | 4 | CAN_TX | O | CAN transmit, 3.3 V level |
 
-J102 exposes only the SoC-side signals and contains no transceiver; it is not populated by default. To use CAN, add an external transceiver (such as the TJA1051) and enable the corresponding `can` node in the device tree.
+J102 is a CAN FD interface; the 4Pin header only exposes the SoC-side signals and contains no transceiver. An external CAN transceiver (such as the TJA1051) is required for use, and the corresponding `can` node must be enabled in the device tree.
 
 ### 6.6 Fan Connector J602
 
@@ -449,11 +456,11 @@ Table 6-9 Standard connector summary
 | Connector | Standard | Description |
 |---|---|---|
 | J599 HDMI | HDMI 2.0 | 19-pin standard socket, supports 4K 60 fps output |
-| J501 USB Type-C | USB 3.2 Gen1 | Supports host, device and recovery mode |
+| J501 USB Type-C | USB 3 | Supports host, device and recovery mode |
 | CON500 / CON501 | USB 3.2 Gen1 | 4 × Type-A, expanded through an on-board hub |
 | CON600 RJ45 | 1000BASE-T | With link and activity indicators |
 | J702 / J703 | PCIe x2 / x4 (NX Gen4 / Nano Gen3) | M.2 Key M 2280, NVMe protocol only |
-| J711 | PCIe / USB | M.2 Key E 2230, WiFi/BT or Key.E SSD |
+| J711 | PCIe / USB | M.2 Key E 2230, optional WiFi/BT module or Key.E SSD |
 
 The pins of standard connectors follow their respective specifications (HDMI 2.0, USB 3.2, IEEE 802.3ab, PCIe) and are not listed pin by pin in this manual; when building a harness or adapter board, use the specification text as the reference.
 
@@ -478,7 +485,7 @@ The pins of standard connectors follow their respective specifications (HDMI 2.0
 > [!WARNING]
 > Caution: only NVMe SSDs are supported; M.2 drives using the SATA protocol are not recognised. Installing the system drive in J703 (x4 lanes) is recommended.
 
-### 7.3 Installing a WiFi Module
+### 7.3 Installing a WiFi Module (optional)
 
 1. After powering off, insert the module into J711 (Key E) at an angle of about 30°.
 2. Secure the tail end of the module with a screw.
@@ -560,7 +567,7 @@ Table 9-1 Network commands
 | Show address | `ip addr show eth0` |
 | Connectivity test | `ping www.joingai.com` |
 
-After installing a Key E wireless module, connect to WiFi from the command line:
+With the optional WiFi module fitted, connect from the command line:
 
 ```bash
 sudo nmcli dev wifi connect "SSID" password "YOUR_PASSWORD"

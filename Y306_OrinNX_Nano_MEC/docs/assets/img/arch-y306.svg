@@ -24,7 +24,7 @@
   <!-- 解串 -->
   <rect class="box" x="128" y="66" width="104" height="46" rx="6"/>
   <text class="t" x="180" y="84">GMSL 解串</text>
-  <text class="ts" x="180" y="99">MAX96724×4 + MAX9296×2</text>
+  <text class="ts" x="180" y="99">MAX96724 + MAX9296</text>
 
   <!-- 核心 -->
   <rect class="core" x="258" y="52" width="132" height="132" rx="8"/>

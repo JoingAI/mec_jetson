@@ -1,0 +1,14 @@
+{
+  "doc_id": "JAI-UM-FG92-2CH",
+  "product": "FG92-2CH",
+  "version": "1.0.0",
+  "date": "2026-12",
+  "generator": "jai-product-manual",
+  "generated_at": "2026-12-19T09:47:02.669Z",
+  "readme_sha256": "b5d7c0baf15b271c",
+  "files": [],
+  "images": [
+    "arch-gmsl.svg",
+    "device-fg92-2ch.jpg"
+  ]
+}

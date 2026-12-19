@@ -1,0 +1,14 @@
+{
+  "doc_id": "JAI-UM-FG12-16CH-DPHY",
+  "product": "FG12-16CH-DPHY",
+  "version": "1.0.0",
+  "date": "2026-12",
+  "generator": "jai-product-manual",
+  "generated_at": "2026-12-19T09:47:02.326Z",
+  "readme_sha256": "5fcf7bafaaa26c23",
+  "files": [],
+  "images": [
+    "arch-gmsl.svg",
+    "device-fg12-16ch.jpg"
+  ]
+}

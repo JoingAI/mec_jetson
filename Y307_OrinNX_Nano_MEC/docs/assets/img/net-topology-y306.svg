@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" width="660" height="250" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 z" fill="#0E9384"/>
+    </marker>
+    <marker id="b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 z" fill="#7E919A"/>
+    </marker>
+    <style>
+      .box { fill:#F1F5F4; stroke:#D2DDD8; stroke-width:1.2 }
+      .core { fill:#E3F4F1; stroke:#0E9384; stroke-width:1.4 }
+      .sw { fill:#fff; stroke:#0E9384; stroke-width:1.6 }
+      .t { font-size:11.5px; fill:#0C1B24; text-anchor:middle }
+      .ts { font-size:9.5px; fill:#43575F; text-anchor:middle }
+      .l { stroke:#0E9384; stroke-width:1.3; fill:none; marker-end:url(#a) }
+      .lm { stroke:#7E919A; stroke-width:1.1; fill:none; marker-end:url(#b); stroke-dasharray:4 3 }
+    </style>
+  </defs>
+
+  <!-- 设备 -->
+  <rect class="core" x="18" y="74" width="96" height="54" rx="6"/>
+  <text class="t" x="66" y="96">Y306 #1</text>
+  <text class="ts" x="66" y="112">LAN1 = PTP 从</text>
+
+  <rect class="core" x="18" y="158" width="96" height="54" rx="6"/>
+  <text class="t" x="66" y="180">Y306 #2</text>
+  <text class="ts" x="66" y="196">LAN1 = PTP 从</text>
+
+  <!-- 交换机 -->
+  <rect class="sw" x="250" y="96" width="112" height="94" rx="8"/>
+  <text class="t" x="306" y="122">工业交换机</text>
+  <text class="ts" x="306" y="140">IEEE 1588v2</text>
+  <text class="ts" x="306" y="156">IGMP snooping</text>
+  <text class="ts" x="306" y="172">全千兆</text>
+
+  <!-- 主机 -->
+  <rect class="box" x="510" y="30" width="120" height="50" rx="6"/>
+  <text class="t" x="570" y="52">上位机 / 平台</text>
+  <text class="ts" x="570" y="68">PTP 主时钟（GM）</text>
+
+  <!-- 雷达 -->
+  <rect class="box" x="510" y="112" width="120" height="50" rx="6"/>
+  <text class="t" x="570" y="134">激光雷达</text>
+  <text class="ts" x="570" y="150">PPS / PTP 从</text>
+
+  <!-- 相机 -->
+  <rect class="box" x="510" y="186" width="120" height="44" rx="6"/>
+  <text class="t" x="570" y="206">6 路 GMSL 相机</text>
+  <text class="ts" x="570" y="221">由本机触发</text>
+
+  <!-- 连线 -->
+  <path class="l" d="M114 101 C160 101 190 120 250 128"/>
+  <path class="l" d="M114 185 C160 185 190 166 250 158"/>
+  <path class="l" d="M362 120 C420 120 450 70 510 58"/>
+  <path class="l" d="M362 143 C420 143 450 137 510 137"/>
+  <path class="lm" d="M66 158 L66 128"/>
+  <text class="ts" x="88" y="146">LAN2 业务</text>
+
+  <path class="l" d="M462 100 L462 150"/>
+  <text class="ts" x="486" y="128">可选</text>
+</svg>
