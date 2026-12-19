@@ -12,14 +12,14 @@ This manual describes the interface definitions, installation, first boot and sy
 
 This manual applies to the Y309 unit. Configurations differ only in the SoM model and memory capacity; the enclosure, interfaces and mounting are identical.
 
-Table 1-1 Applicable configurations
+Table 1-1 Applicable models
 
-| Configuration | SoM | Memory | AI performance (SUPER mode) |
-|---|---|---|---|
-| Y309-NX16 | Jetson Orin NX 16 GB | 16 GB | 157 TOPS |
-| Y309-NX8 | Jetson Orin NX 8 GB | 8 GB | 117 TOPS |
-| Y309-ON8 | Jetson Orin Nano 8 GB | 8 GB | 67 TOPS |
-| Y309-ON4 | Jetson Orin Nano 4 GB | 4 GB | 34 TOPS |
+| Model | SoM | Memory | AI performance (Super / standard) | Module power |
+|---|---|---|---|---|
+| Y309-NX16 | Jetson Orin NX 16 GB | 16 GB LPDDR5 | 157 / 100 TOPS | 40 W |
+| Y309-NX8 | Jetson Orin NX 8 GB | 8 GB LPDDR5 | 117 / 70 TOPS | 40 W |
+| Y309-Nano8 | Jetson Orin Nano 8 GB | 8 GB LPDDR5 | 67 / 40 TOPS | 25 W |
+| Y309-Nano4 | Jetson Orin Nano 4 GB | 4 GB LPDDR5 | 34 / 20 TOPS | 25 W |
 
 The figures above are the SoM specifications published by NVIDIA (INT8 sparse). Measured values of the complete unit depend on thermal conditions and power mode; refer to the test report shipped with the unit.
 
@@ -76,16 +76,17 @@ Figure 2-1 shows the unit composition and data flow. Cameras and sensors enter t
 
 ### 2.3 Configurations and selection
 
-Choose the task type first, then the SoM: multi-stream parallel inference calls for Orin NX 16 GB; a single model with few cameras calls for Orin Nano 8 GB. Table 2-1 lists recommended configurations for common combinations.
+Choose the task type first, then the SoM: multi-stream parallel inference calls for Orin NX 16 GB; a single model with few cameras calls for Orin Nano 8 GB. Table 2-1 lists the recommended models for common combinations.
 
 Table 2-1 Selection guidance
 
-| Scenario | Cameras | Model size | Recommended configuration | Note |
-|---|---|---|---|---|
-| Robot vision | 4 | Single model | Y309-ON8 | About 30 % compute headroom |
-| Low-speed autonomous vehicle | 8 | Two models in parallel | Y309-NX16 | 8 × 1080p30 decoded simultaneously |
-| V2X roadside | 2 ~ 4 | Detection + tracking | Y309-NX8 | Use CAN when an external radar is required |
-| Data acquisition and replay | 8 | No inference | Y309-ON4 | Storage and bandwidth dominate |
+| Scenario | Cameras | Recommended model | Rationale |
+|---|---|---|---|
+| Multi-camera, multi-model | 6 ~ 8 | Y309-NX16 | Highest memory and compute, runs detection and tracking together |
+| Multi-camera, single model | 4 ~ 8 | Y309-NX8 | Enough compute at a lower cost than the 16 GB tier |
+| Data acquisition vehicle | 8 | Y309-NX16 | Storage bandwidth and multi-channel decoding take priority |
+| Single-site inspection | 1 ~ 2 | Y309-Nano8 | Low compute demand, better power and cost |
+| Lightweight recognition / gateway | 1 ~ 2 | Y309-Nano4 | Most economical when only lightweight models are required |
 
 ### 2.4 Typical applications
 
@@ -116,15 +117,15 @@ Table 3-1 External interfaces
 
 | No. | Label | Connector | Function | Note |
 |---|---|---|---|---|
-| 1 | `9V-36V` | 4-pin power terminal | Main power input | 12 V ~ 36 V DC, 3 A or more recommended |
+| 1 | `9V-36V` | 4-pin power terminal | Main power input | 9 V ~ 36 V DC, 5 A or more recommended |
 | 2 | `PWR` / `WAN` | Indicators | Power / run status | See Table 3-8 |
 | 3 | `LAN1` ~ `LAN4` | RJ45 | Gigabit Ethernet | Intel I210, PTP capable |
 | 4 | `HDMI` | HDMI Type-A | Display output | 2.0, up to 4K 60 fps |
-| 5 | `FLASH` | Type-C | System download | USB2.0, USB3.2 HOST compatible |
-| 6 | `DEBUG` | Type-C | Debug console | USB2.0, 115200 8N1 |
-| 7 | `TYPE-C` ×3 | Type-C | USB peripherals | USB3.2 / USB2.0, 5 V / 2 A |
+| 5 | `FLASH` | Type-C | USB3 peripheral / firmware upgrade | USB3 Type-C, shared with firmware upgrade; 5 V / 2 A |
+| 6 | `DEBUG` | Type-C | Debug console | Type-C, 115200 8N1 |
+| 7 | `TYPE-C` ×3 | Type-C | USB3 peripherals | 3 × USB3 Type-C, 5 V / 2 A |
 | 8 | `AUDIO` | 3.5 mm | Audio output and MIC | Speaker output, MIC input supported |
-| 9 | `CAM1` ~ `CAM8` | FAKRA coax | GMSL2 cameras | POC 800 mA, trigger input supported |
+| 9 | `CAM1` ~ `CAM8` | FAKRA coax | GMSL2 cameras | POC max 800 mA per channel, trigger input supported |
 | 10 | Phoenix terminal | 12-pin, 3.5 mm | Isolated IO | RS485 ×2, CAN ×2, DI ×4, DO ×4 |
 | 11 | `SMA` ×4 | SMA, outer thread inner bore | Antennas | Shared by 4G / 5G / WiFi |
 | 12 | `RST` / `REC` | Buttons | Reset / recovery | Inside enclosure openings, requires a pin tool |
@@ -134,14 +135,17 @@ Table 3-1 External interfaces
 
 ### 3.3 Power input
 
-The unit is fed through the 4-pin power terminal and accepts 12 V ~ 36 V DC with reverse-polarity and overvoltage protection built in. Reverse polarity leaves the unit inoperative but undamaged; when the input exceeds the clamp voltage, the protection circuit cuts the output.
+The unit is fed through the 4-pin power terminal and accepts 9 V ~ 36 V DC with reverse-polarity and overvoltage protection built in. Reverse polarity leaves the unit inoperative but undamaged; when the input exceeds the clamp voltage, the protection circuit cuts the output.
+
+Typical power consumption is 45 W (excluding peripherals). Camera POC, USB devices and the 4G/5G module draw extra; size the supply against "45 W + measured peripheral load" with margin.
 
 Table 3-2 Power specifications
 
 | Parameter | Specification | Note |
 |---|---|---|
-| Input voltage | 12 V ~ 36 V DC | Continuous operating range |
-| Recommended current | 3 A or more | Excluding cameras and USB peripherals |
+| Input voltage | 9 V ~ 36 V DC | Continuous operating range |
+| Typical power | 45 W | Excluding peripherals |
+| Recommended current | 5 A or more | Based on 9 V input and 45 W unit consumption, excluding peripherals |
 | Protection | Reverse polarity, overvoltage cutoff | Self-recovering |
 | Power-on | Auto power-on when powered | Software shutdown supported, MCU controlled |
 
@@ -153,14 +157,14 @@ Table 3-3 USB and display interfaces
 
 | Interface | Type | Purpose | Note |
 |---|---|---|---|
-| `FLASH` | Type-C | System flashing | Connect the host after entering Recovery |
-| `DEBUG` | Type-C | Debug console | System logs and login |
-| `TYPE-C` ×3 | Type-C | External keyboard, USB drive, camera | 5 V / 2 A per port |
+| `FLASH` | USB3 Type-C | Firmware upgrade and peripherals | One of the 4 USB3 Type-C ports, shared with firmware upgrade; 5 V / 2 A |
+| `TYPE-C` ×3 | USB3 Type-C | External keyboard, USB drive, camera | Together with `FLASH`, 4 × USB3 Type-C; 5 V / 2 A per port |
+| `DEBUG` | Type-C | Debug console | System logs and login, 115200 8N1 |
 | `HDMI` | HDMI 2.0 | Display output | Up to 4K 60 fps, vertical socket |
 
 ### 3.5 GMSL camera interfaces
 
-The 8 FAKRA right-angle connectors support GMSL1 / GMSL2 cameras, provide 800 mA through POC inductors, accept external trigger input, and support coaxial cables up to 15 m. Output resolutions include 720p, 1080p, 4K and 8M.
+The 8 FAKRA right-angle connectors are driven by two MAX96724 deserializers (4 channels each) and support GMSL1 / GMSL2 cameras. POC supplies up to 800 mA per channel (a capability limit), external trigger input is supported, and coaxial cables up to 15 m as standard, or up to 33 m with the JoingAI custom cable, Output resolutions include 720p, 1080p, 4K and 8M.
 
 Table 3-4 Camera channels and device nodes
 
@@ -259,7 +263,7 @@ Table 3-10 Panel silkscreen versus function
 | Phoenix terminal | Isolated IO | 3.6 |
 
 > [!WARNING]
-> Caution: the enclosure silkscreen reads `9V-36V`, while the manual and the specification state 12 V ~ 36 V DC. The unit can start below 12 V, but camera POC and peripheral supply may be insufficient; engineering selection uses 12 V as the lower limit.
+> Note: the enclosure silkscreen `9V-36V`, this manual and the datasheet state the same input range, 9 V ~ 36 V DC. 9 V is the lower limit at which the unit operates; size camera POC and peripheral supply against the actual loads.
 
 ## 4 Getting Started
 
@@ -318,7 +322,7 @@ Table 4-2 Self-test items
 
 | Item | Method | Pass criteria |
 |---|---|---|
-| Power | Read the input voltage | 12 V ~ 36 V |
+| Power | Read the input voltage | 9 V ~ 36 V |
 | Temperature | `tegrastats` | Below 65 °C after 30 min at idle |
 | Cameras | `v4l2-ctl --list-devices` | All 8 device nodes present |
 | Ethernet | `ethtool eth0` | Link up at 1000 Mb/s |
@@ -416,7 +420,7 @@ The WiFi module is connected through M.2 Key E; select the hotspot in the deskto
 
 ### 5.5 Isolated IO
 
-RS485, CAN and DI/DO are all isolated. The isolated-side ground is `IGND`; do not short it to the chassis ground.
+RS485, CAN and DI/DO are all isolated. The isolated-side ground is `IGND`; do not short it to the chassis ground. The two RS485 ports can host an external GPS(RTK) module that outputs NMEA over serial; follow the module datasheet for its supply and wiring.
 
 ```bash
 # RS485: configure the baud rate and send/receive
@@ -483,11 +487,12 @@ Table 6-1 Integration interfaces
 
 | Interface | Protocol / standard | Purpose | Note |
 |---|---|---|---|
-| GMSL2 | GMSL1 / GMSL2 | Camera video | Up to 15 m coax |
+| GMSL2 | GMSL1 / GMSL2 | Camera video | 15 m standard / 33 m custom |
 | Ethernet | IEEE 802.3 | Service traffic | 4 independent ports |
 | PTP | IEEE 1588v2 | Time synchronization | Hardware timestamp |
 | CAN | CAN 2.0 / CAN FD | Chassis and sensors | Isolated |
-| RS485 | Half duplex | Industrial devices | Isolated |
+| RS485 | Half duplex | Industrial devices | Isolated; can host a GPS(RTK) module |
+| GPS / RTK | NMEA serial | Positioning | Via RS485, optional |
 | DI / DO | Dry contact | Signal acquisition and control | Isolated |
 
 ### 6.2 Camera trigger and synchronization
@@ -580,10 +585,10 @@ Table 9-1 Fault reference
 
 | Symptom | Likely cause | Action |
 |---|---|---|
-| No response on power-up | Reverse polarity or insufficient voltage | Measure the terminal voltage, confirm 12 V ~ 36 V |
-| System keeps rebooting | Power supply too weak or excessive line loss | Use a supply rated above 3 A and thicker wiring |
+| No response on power-up | Reverse polarity or insufficient voltage | Measure the terminal voltage, confirm 9 V ~ 36 V |
+| System keeps rebooting | Power supply too weak or excessive line loss | Use a supply rated above 5 A and thicker wiring |
 | No camera image | Link not locked | Check the FAKRA connector and inspect link status with `dmesg` |
-| Camera drops intermittently | Cable too long or poor shielding | Shorten to within 15 m, use shielded coax |
+| Camera drops intermittently | Cable too long or poor shielding | Shorten to within 15 m, or use the 33 m custom cable; check shielding |
 | Network port dead | Subnet conflict or link down | Check the link with `ethtool`, separate the subnets |
 | PTP never reaches SLAVE | No grandmaster on the network | Add a grandmaster or test two units back to back |
 | 4G/5G cannot dial | SIM not seated or module not detected | Power off and reseat the SIM, check the module with `lsusb` |
@@ -602,11 +607,11 @@ Table 10-1 Main specifications
 | AI performance | 157 / 117 / 67 / 34 TOPS (module dependent) |
 | Memory | 4 GB / 8 GB / 16 GB LPDDR5 (module dependent) |
 | Storage | M.2 Key M 2230 / 2242, PCIe x4 NVMe (NX Gen4 / Nano Gen3) |
-| Camera | 8 × GMSL FAKRA, POC 800 mA, trigger supported |
+| Camera | 8 × GMSL FAKRA, 2 × MAX96724 deserializers, POC max 800 mA, trigger supported |
 | Network | 4 × RJ45 GbE, Intel I210, PTP supported |
 | Wireless | M.2 Key E (WiFi 5/6/7), M.2 Key B (4G/5G) |
-| Industrial IO | Isolated RS485 ×2, CAN ×2, DI ×4, DO ×4 |
-| USB | 3 × Type-C 3.2, 1 × download, 1 × debug |
+| Industrial IO | Isolated RS485 ×2 (GPS(RTK) expandable), CAN ×2, DI ×4, DO ×4 |
+| USB | 4 × USB3 Type-C (1 for firmware upgrade) + 1 × Debug |
 | Display | HDMI 2.0, up to 4K 60 fps |
 | Audio | 3.5 mm headphone / mic |
 | Operating system | Ubuntu + JetPack (pre-installed) |
@@ -617,10 +622,11 @@ Table 10-2 Electrical parameters
 
 | Parameter | Value | Note |
 |---|---|---|
-| Input voltage | 12 V ~ 36 V DC | Continuous operation |
-| Recommended current | Above 3 A | Excluding peripherals |
+| Input voltage | 9 V ~ 36 V DC | Continuous operation |
+| Typical power | 45 W | Excluding peripherals |
+| Recommended current | Above 5 A | Based on 9 V input, excluding peripherals |
 | Protection | Reverse polarity, overvoltage cutoff | Self-recovering |
-| Camera power | 800 mA per port | POC |
+| Camera power | Max 800 mA per port | POC capability limit |
 
 ### 10.3 Mechanical and environmental
 
@@ -647,6 +653,7 @@ Table A-1 Glossary
 |---|---|---|
 | GMSL | Gigabit Multimedia Serial Link | Automotive video serial link |
 | POC | Power over Coax | Power delivery over the coaxial cable |
+| RTK | Real-Time Kinematic | Carrier-phase differential positioning; external module via RS485 |
 | PTP | Precision Time Protocol | IEEE 1588 precise time protocol |
 | FAKRA | Fachkreis Automobil | Automotive coaxial connector standard |
 | DI / DO | Digital Input / Output | Digital input / output |
@@ -660,10 +667,13 @@ Table A-1 Glossary
 
 Table B-1 Ordering information
 
-| Model | Description | Standard accessories |
-|---|---|---|
-| Y309-NX | Orin NX SoM configuration, 8 GB / 16 GB optional | Power terminal, bracket, antennas by configuration |
-| Y309-Nano | Orin Nano SoM configuration, 4 GB / 8 GB optional | Same as above |
+| Model | Configuration | Service | Standard accessories |
+|---|---|---|---|
+| Y309-NX16 | Orin NX 16 GB / 40 W | Full FAE support | Power terminal, mounting bracket, quick start card, antennas by configuration |
+| Y309-NX8 | Orin NX 8 GB / 25 W | Full FAE support | Same as above |
+| Y309-Nano8 | Orin Nano 8 GB / 25 W | Full FAE support | Same as above |
+| Y309-Nano4 | Orin Nano 4 GB / 25 W | Full FAE support | Same as above |
+| Options | WiFi, 4G/5G, GPS(RTK), M.2 SSD | Configured to order | — |
 
 ## Appendix C Safety and Compliance
 
@@ -698,3 +708,9 @@ Table D-1 Revision history
 |---|---|---|
 | 1.0.0 | 2026-12 | First release, restructured from application note V1.0 and datasheet V1.1 |
 | 1.1.0 | 2026-12 | Aligned with the Y306 baseline: added per-channel camera verification, wiring diagram and thermal chapter; terminal silkscreen rewritten from the physical unit; POC wording corrected |
+| 1.1.1 | 2026-12 | PCIe generation corrected: Gen4 16 GT/s on Orin NX, Gen3 8 GT/s on Orin Nano (per the Jetson module datasheet) |
+| 1.1.2 | 2026-12 | Datasheet gained "Applications" and "Form factors" rows |
+| 1.1.3 | 2026-12 | Added "智能安防 / intelligent security" to applications |
+| 1.2.0 | 2026-12 | Input voltage corrected to 9 V ~ 36 V, matching the enclosure silkscreen |
+| 1.3.0 | 2026-12 | Added 2 × MAX96724 deserializers, RS485 GPS(RTK) expansion and 45 W typical power (excluding peripherals); recommended current raised to 5 A |
+| 1.4.0 | 2026-12 | USB corrected to 4 × USB3 Type-C (1 for firmware upgrade) + 1 × Type-C Debug; FAKRA supports the JoingAI 33 m custom cable; model list, selection and ordering aligned with Y306 |
