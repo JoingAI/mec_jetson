@@ -8,4 +8,4 @@ GMSL2 车载摄像头模组，ISX031 传感器，1920*1536 @ 60 fps，CA308-M �
 
 | 文档 | 说明 |
 |---|---|
-| [ZYG2F-ISX031-B02A-H64_datasheet_V1.0.1_2026-10-30.pdf](https://github.com/JoingAI/mec_jetson/releases/download/ZYG2F-ISX031-B02A-H64-V1.0.1/ZYG2F-ISX031-B02A-H64_datasheet_V1.0.1_2026-10-30.pdf) | 产品规格书 PDF（V1.0.1，Release 附件） |
+| [ZYG2F-ISX031-B02A-H64_datasheet_V1.0.2_2026-10-30.pdf](https://github.com/JoingAI/mec_jetson/releases/download/ZYG2F-ISX031-B02A-H64-V1.0.2/ZYG2F-ISX031-B02A-H64_datasheet_V1.0.2_2026-10-30.pdf) | 产品规格书 PDF（V1.0.2，Release 附件） |
