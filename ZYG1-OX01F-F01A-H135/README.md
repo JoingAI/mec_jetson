@@ -8,5 +8,4 @@ GMSL2 车载摄像头模组，OX01F 传感器，1280*800 @ 30 fps，YJ-CR101 镜
 
 | 文档 | 说明 |
 |---|---|
-| [ZYG1-OX01F-F01A-H135_datasheet_V1.0.0_2026-10-30.pdf](https://github.com/JoingAI/mec_jetson/releases/download/ZYG1-OX01F-F01A-H135-V1.0.0/ZYG1-OX01F-F01A-H135_datasheet_V1.0.0_2026-10-30.pdf) | 产品规格书 PDF（V1.0.0，Release 附件） |
-
+| [ZYG1-OX01F-F01A-H135_datasheet_V1.0.1_2026-10-30.pdf](https://github.com/JoingAI/mec_jetson/releases/download/ZYG1-OX01F-F01A-H135-V1.0.1/ZYG1-OX01F-F01A-H135_datasheet_V1.0.1_2026-10-30.pdf) | 产品规格书 PDF（V1.0.1，Release 附件） |
