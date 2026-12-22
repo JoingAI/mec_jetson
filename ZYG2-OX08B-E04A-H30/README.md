@@ -8,5 +8,4 @@ GMSL2 车载摄像头模组，OX08B40 传感器，3840*2160 @ 36fps，防护等�
 
 | 文档 | 说明 |
 |---|---|
-| [ZYG2-OX08B-E04A-H30_datasheet_V1.0.0_2026-10-30.pdf](https://github.com/JoingAI/mec_jetson/releases/download/ZYG2-OX08B-E04A-H30-V1.0.0/ZYG2-OX08B-E04A-H30_datasheet_V1.0.0_2026-10-30.pdf) | 产品规格书 PDF（V1.0.0，Release 附件） |
-
+| [ZYG2-OX08B-E04A-H30_datasheet_V1.0.1_2026-10-30.pdf](https://github.com/JoingAI/mec_jetson/releases/download/ZYG2-OX08B-E04A-H30-V1.0.1/ZYG2-OX08B-E04A-H30_datasheet_V1.0.1_2026-10-30.pdf) | 产品规格书 PDF（V1.0.1，Release 附件） |

@@ -8,5 +8,4 @@ GMSL2 车载摄像头模组，OV2311 传感器，1600*1300 @ 30 fps，CM207 AA �
 
 | 文档 | 说明 |
 |---|---|
-| [ZYG2F-OV2311.H62.DMS_datasheet_V1.0.0_2026-10-30.pdf](https://github.com/JoingAI/mec_jetson/releases/download/ZYG2F-OV2311.H62.DMS-V1.0.0/ZYG2F-OV2311.H62.DMS_datasheet_V1.0.0_2026-10-30.pdf) | 产品规格书 PDF（V1.0.0，Release 附件） |
-
+| [ZYG2F-OV2311.H62.DMS_datasheet_V1.0.1_2026-10-30.pdf](https://github.com/JoingAI/mec_jetson/releases/download/ZYG2F-OV2311.H62.DMS-V1.0.1/ZYG2F-OV2311.H62.DMS_datasheet_V1.0.1_2026-10-30.pdf) | 产品规格书 PDF（V1.0.1，Release 附件） |

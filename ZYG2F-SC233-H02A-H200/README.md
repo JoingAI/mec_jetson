@@ -8,5 +8,4 @@ GMSL2 车载摄像头模组，SC233HGS 传感器，1920*1080 @ 30fps，防护等
 
 | 文档 | 说明 |
 |---|---|
-| [ZYG2F-SC233-H02A-H200_datasheet_V1.0.0_2026-10-30.pdf](https://github.com/JoingAI/mec_jetson/releases/download/ZYG2F-SC233-H02A-H200-V1.0.0/ZYG2F-SC233-H02A-H200_datasheet_V1.0.0_2026-10-30.pdf) | 产品规格书 PDF（V1.0.0，Release 附件） |
-
+| [ZYG2F-SC233-H02A-H200_datasheet_V1.0.1_2026-10-30.pdf](https://github.com/JoingAI/mec_jetson/releases/download/ZYG2F-SC233-H02A-H200-V1.0.1/ZYG2F-SC233-H02A-H200_datasheet_V1.0.1_2026-10-30.pdf) | 产品规格书 PDF（V1.0.1，Release 附件） |
